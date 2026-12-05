@@ -1,879 +1,824 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZM300K54M"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-8ZM300K54M');
-    </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZM300K54M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8ZM300K54M');
+</script>
 
-    <title>AI-бот поддержки в Telegram 24/7 с эскалацией на человека | webmorp.art</title>
-    <meta name="description" content="Бот поддержки клиентов в Telegram: AI-агент знает всю вашу базу знаний, отвечает 24/7 за секунды и передаёт сложные случаи вашей команде по линиям эскалации — с готовым резюме диалога.">
-    <meta name="keywords" content="бот поддержки telegram, ai поддержка клиентов, бот техподдержки 24/7, чат-бот службы поддержки, эскалация на оператора, ai агент поддержки telegram">
-    <meta name="author" content="webmorp.art by PixID Studio">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <link rel="canonical" href="https://www.webmorp.art/support-bot">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>AI customer support agent for Telegram, with human escalation | webmorp.art</title>
+<meta name="description" content="An AI support agent inside Telegram that knows your whole knowledge base, answers customers 24/7 in seconds, and hands hard cases to the right person on your team with a written summary.">
+<meta name="author" content="webmorp.art by PixID Studio">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://www.webmorp.art/support-bot">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:url" content="https://www.webmorp.art/support-bot">
-    <meta property="og:title" content="AI-поддержка в Telegram 24/7 — и живой человек, когда он нужен">
-    <meta property="og:description" content="AI-агент отвечает вашим клиентам в Telegram по вашей базе знаний за секунды, а сложные случаи передаёт команде с готовым резюме.">
-    <meta property="og:image" content="https://www.webmorp.art/og-image.jpg">
-    <meta property="og:site_name" content="webmorp.art">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AI-поддержка в Telegram 24/7 — и живой человек, когда он нужен">
-    <meta name="twitter:description" content="AI-агент отвечает клиентам по вашей базе знаний за секунды, сложные случаи — вашей команде с готовым резюме.">
-    <meta name="twitter:image" content="https://www.webmorp.art/og-image.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.webmorp.art/support-bot">
+<meta property="og:title" content="Telegram support that answers at 3 a.m. and knows when to call a person">
+<meta property="og:description" content="An AI agent trained on your knowledge base answers customers in Telegram around the clock and routes hard cases to your team with a summary.">
+<meta property="og:image" content="https://www.webmorp.art/og-image.jpg">
+<meta property="og:site_name" content="webmorp.art">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telegram support that answers at 3 a.m. and knows when to call a person">
+<meta name="twitter:description" content="An AI agent trained on your knowledge base answers customers around the clock and routes hard cases to your team.">
+<meta name="twitter:image" content="https://www.webmorp.art/og-image.jpg">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "AI-бот поддержки клиентов в Telegram",
-      "url": "https://www.webmorp.art/support-bot",
-      "serviceType": "Customer support chatbot",
-      "areaServed": "Worldwide",
-      "availableLanguage": ["ru", "en"],
-      "description": "AI-агент в Telegram, обученный на базе знаний клиента: отвечает пользователям 24/7 и передаёт сложные случаи людям по настроенным линиям эскалации с резюме диалога.",
-      "provider": {"@id": "https://www.pixid.studio/#org"},
-      "brand": {"@type": "Brand", "name": "webmorp.art"}
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "Что будет, если бот ответит неправильно?", "acceptedAnswer": {"@type": "Answer", "text": "Агент отвечает только по вашей базе знаний и показывает, на какое правило опирается. Если ответа в базе нет или уверенность низкая, он не гадает, а передаёт диалог человеку. Все диалоги видны вашей команде, оператор может вмешаться в любой момент."}},
-        {"@type": "Question", "name": "У нас нет базы знаний. Это проблема?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Базу собираем сами: из сайта, документов, регламентов, таблиц и истории переписки поддержки. Вы проверяете и утверждаете."}},
-        {"@type": "Question", "name": "Нужен ли нам свой разработчик?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Настройку, подключение и сопровождение делаем мы. От вас — доступы к материалам и человек, который утвердит ответы и линии эскалации."}},
-        {"@type": "Question", "name": "Сколько это стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость зависит от объёма обращений, количества линий эскалации и интеграций. Напишите нам — пришлём расчёт под ваш случай."}}
-      ]
-    }
-    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI customer support agent for Telegram",
+  "url": "https://www.webmorp.art/support-bot",
+  "serviceType": "Customer support chatbot with human escalation",
+  "areaServed": "Worldwide",
+  "description": "An AI agent in Telegram trained on the client's knowledge base. It answers users 24/7 and hands complex cases to people along configured escalation lines, with a summary of the conversation.",
+  "provider": {"@id": "https://www.pixid.studio/#org"},
+  "brand": {"@type": "Brand", "name": "webmorp.art"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What if the agent gives a wrong answer?", "acceptedAnswer": {"@type": "Answer", "text": "The agent answers only from your knowledge base and cites the rule it used. When the answer is missing or its confidence is low, it hands the conversation to a person instead of guessing. Your team can read every conversation and step in at any moment."}},
+    {"@type": "Question", "name": "We don't have a knowledge base. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "No. We build it from your website, documents, internal guides, spreadsheets and past support conversations. You review and approve it."}},
+    {"@type": "Question", "name": "Do we need a developer?", "acceptedAnswer": {"@type": "Answer", "text": "No. We set up, connect and maintain everything. You provide access to your materials and one person who approves answers and escalation rules."}},
+    {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on conversation volume, the number of escalation lines and the integrations you need. Email us and we will send a quote for your case."}}
+  ]
+}
+</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { heading: ['"Space Grotesk"', 'sans-serif'], body: ['Inter', 'sans-serif'] },
-          colors: { brand: { DEFAULT: '#0066FF', light: '#3388FF', dark: '#0044CC' }, surface: { dark: '#060611', card: '#0d0d1f' } },
-        },
-      },
-    }
-    </script>
-    <script>document.documentElement.classList.add('js')</script>
-    <style>
-        .gradient-text { background: linear-gradient(135deg, #3388FF 0%, #7C3AED 50%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .hero-gradient { background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,102,255,0.18) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 85% 60%, rgba(124,58,237,0.12) 0%, transparent 50%); }
-        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.07); }
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] .faq-plus { transform: rotate(45deg); }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root {
+  --paper: #EEF1F4;
+  --surface: #FFFFFF;
+  --ink: #14202B;
+  --ink-2: #3C4A57;
+  --muted: #687786;
+  --line: #D3DAE1;
+  --hair: #E8ECF0;
+  --agent: #2A7FD4;
+  --agent-soft: #E1ECF8;
+  --human: #E8930C;
+  --human-soft: #FBEBD2;
+  --human-ink: #8A5300;
+  --tg-bg: #0E1621;
+  --tg-bar: #17212B;
+  --tg-in: #182533;
+  --tg-out: #2B5278;
+  --tg-link: #6AB8F7;
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --wrap: 1180px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--agent); outline-offset: 3px; border-radius: 4px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.022em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 74px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+h2 { font-size: clamp(30px, 3.8vw, 46px); }
+h3 { font-size: 21px; letter-spacing: -0.012em; line-height: 1.25; }
+p { margin: 0; }
+.lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 36em; }
+.sect { padding: 120px 0; }
+.sect + .sect { border-top: 1px solid var(--line); }
+.head { max-width: 760px; margin-bottom: 56px; }
+.head h2 + p, .after-h2 { margin-top: 20px; }
 
-        /* ---------- Phone + Telegram UI ---------- */
-        .phone { width: 100%; max-width: 340px; height: 720px; background: #0b0b12; border-radius: 50px; padding: 11px; position: relative;
-                 box-shadow: 0 0 0 1px rgba(255,255,255,.09), inset 0 0 0 2px #24243a, 0 50px 90px -30px rgba(0,102,255,.45); }
-        .phone.sm { height: 760px; }
-        .screen { height: 100%; border-radius: 40px; overflow: hidden; background: #0e1621; display: flex; flex-direction: column; position: relative; }
-        .screen::before { content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 96px; height: 27px; background: #000; border-radius: 20px; z-index: 3; }
-        .sbar { display: flex; justify-content: space-between; align-items: center; padding: 13px 28px 6px; font-size: 12.5px; font-weight: 600; color: #fff; background: #17212b; }
-        .sbar i { font-style: normal; letter-spacing: 1px; font-size: 10px; opacity: .9; }
-        .tg-head { display: flex; align-items: center; gap: 10px; padding: 6px 12px 10px; background: #17212b; border-bottom: 1px solid #0a1119; }
-        .tg-back { color: #5eb5f7; font-size: 22px; line-height: 1; margin-right: 2px; }
-        .ava { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 15px; flex: none; background: linear-gradient(135deg, #ff9a3d, #ff3d6e); }
-        .ava.team { background: linear-gradient(135deg, #34c38f, #1b8f6a); }
-        .ava.xs { width: 26px; height: 26px; font-size: 11px; }
-        .tg-name { color: #fff; font-weight: 600; font-size: 14.5px; line-height: 1.2; }
-        .tg-sub { color: #6d8296; font-size: 12px; line-height: 1.3; }
-        .tg-sub.on { color: #5eb5f7; }
-        .tg-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 10px 9px 8px; overflow: hidden;
-                   background-color: #0e1621; background-image: radial-gradient(circle at 20% 30%, rgba(94,181,247,.05) 0, transparent 40%), radial-gradient(circle at 80% 70%, rgba(124,58,237,.06) 0, transparent 45%); }
-        .m { max-width: 86%; padding: 7px 10px 6px; border-radius: 15px; font-size: 13px; line-height: 1.38; color: #f2f6fa; position: relative; word-wrap: break-word; }
-        .m.in { background: #182533; align-self: flex-start; border-bottom-left-radius: 5px; }
-        .m.out { background: #2b5278; align-self: flex-end; border-bottom-right-radius: 5px; }
-        .m.op { background: #1d3328; }
-        .m b { font-weight: 600; }
-        .m .who { display: block; font-size: 12px; font-weight: 600; color: #ffab5e; margin-bottom: 2px; }
-        .m .who.g { color: #5fd3a0; }
-        .m .t { float: right; font-size: 10.5px; color: rgba(255,255,255,.42); margin: 7px 0 -3px 10px; }
-        .m.out .t::after { content: " ✓✓"; color: #6ec1ff; }
-        .src { display: block; margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.07); font-size: 11.3px; color: #6ec1ff; }
-        .kb { display: grid; gap: 4px; align-self: flex-start; width: 86%; }
-        .kb.c2 { grid-template-columns: 1fr 1fr; }
-        .kb.c3 { grid-template-columns: 1fr 1fr 1fr; width: 100%; }
-        .kb span { background: rgba(43,82,120,.6); color: #fff; font-size: 12.3px; text-align: center; padding: 7px 6px; border-radius: 9px; font-weight: 500; }
-        .kb span.hit { background: #3a6fa3; box-shadow: 0 0 0 1px #6ec1ff inset; }
-        .sys { align-self: center; background: rgba(0,0,0,.32); color: #d3dde8; font-size: 11.5px; padding: 3px 11px; border-radius: 12px; text-align: center; }
-        .card { background: #13202d; border: 1px solid rgba(110,193,255,.18); border-radius: 12px; padding: 8px 10px; margin-top: 4px; font-size: 12.3px; line-height: 1.45; }
-        .card .row { display: flex; justify-content: space-between; gap: 8px; }
-        .card .k { color: #8aa0b4; }
-        .pill { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; }
-        .typing { align-self: flex-start; background: #182533; border-radius: 15px; border-bottom-left-radius: 5px; padding: 11px 13px; display: none; gap: 4px; }
-        .typing.on { display: flex; }
-        .typing span { width: 6px; height: 6px; border-radius: 50%; background: #8aa0b4; animation: blink 1.2s infinite; }
-        .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
-        @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
-        .tg-input { display: flex; align-items: center; gap: 10px; padding: 9px 12px 16px; background: #17212b; color: #6d8296; font-size: 13.5px; }
-        .tg-input .f { flex: 1; }
-        .js .q:not(.show) { display: none !important; }
-        .q.show { animation: pop .28s ease-out; }
-        @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 12px; font: 600 17px/1 var(--font); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #23364A; }
+.btn-ghost { border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-light:hover { background: var(--agent-soft); }
 
-        /* ---------- Desktop windows ---------- */
-        .win { background: #0d0d1f; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); color: #e7ebf3; }
-        .win-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #121228; border-bottom: 1px solid rgba(255,255,255,.06); }
-        .win-bar .d { width: 11px; height: 11px; border-radius: 50%; }
-        .win-bar .url { margin-left: 10px; flex: 1; background: rgba(255,255,255,.05); border-radius: 7px; padding: 4px 10px; font-size: 11.5px; color: rgba(255,255,255,.45); }
-        .ok { color: #4ade80; }
-        .bar-track { height: 7px; background: rgba(255,255,255,.06); border-radius: 99px; overflow: hidden; }
-        .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0066FF, #7C3AED); }
-        .col-chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; }
-        .col-chart .c { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px 6px 0 0; overflow: hidden; }
-        .col-chart .c i { display: block; }
+/* header */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(238,241,244,.92); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--muted); font-weight: 500; }
+.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a:hover { color: var(--ink); }
+.nav .btn { height: 42px; padding: 0 18px; font-size: 15px; color: #fff; }
+@media (max-width: 820px) { .nav a:not(.btn) { display: none; } }
+@media (max-width: 420px) { .brand span { display: none; } }
 
-        /* ---------- Classic support mockup ---------- */
-        .mail { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; font-size: 13px; color: #374151; }
+/* hero */
+.hero { padding: 72px 0 104px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: center; }
+.hero h1 { max-width: 11.5em; }
+.hero .lede { margin-top: 28px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.hero-note { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 640px; font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.hero-note b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+.hero-stage { position: relative; display: flex; justify-content: center; }
+.clock { position: absolute; right: 0; top: -26px; z-index: 2; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.35; box-shadow: 0 14px 30px -18px rgba(20,32,43,.45); }
+.clock b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+.clock span { color: var(--muted); }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .hero-note { grid-template-columns: 1fr; gap: 14px; } .clock { display: none; } }
 
-        .tab-btn[aria-selected="true"] { background: #fff; color: #060611; }
-        .tab-panel[hidden] { display: none; }
+/* phone + Telegram */
+.phone { width: 100%; max-width: 352px; height: 720px; padding: 10px; border-radius: 54px; background: #1B1D21; position: relative;
+  box-shadow: inset 0 0 0 1.5px #3A3D43, 0 40px 80px -36px rgba(20,32,43,.6); }
+.phone.tall { height: 770px; }
+.screen { height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--tg-bg); font-family: var(--ui); position: relative; }
+.screen::before { content: ""; position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 100px; height: 29px; border-radius: 20px; background: #000; z-index: 3; }
+.sbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px 8px; color: #fff; font-size: 14px; font-weight: 600; background: var(--tg-bar); }
+.sbar i { display: flex; gap: 6px; align-items: center; font-style: normal; }
+.sig { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+.sig s { display: block; width: 3px; background: #fff; border-radius: 1px; text-decoration: none; }
+.sig s:nth-child(1) { height: 4px; } .sig s:nth-child(2) { height: 6px; } .sig s:nth-child(3) { height: 8px; } .sig s:nth-child(4) { height: 10px; }
+.bat { width: 23px; height: 11px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 3px; padding: 1px; }
+.bat::before { content: ""; display: block; height: 100%; width: 70%; background: #fff; border-radius: 1px; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: 4px 14px 10px; background: var(--tg-bar); border-bottom: 1px solid #0A1119; }
+.chat-head .back { width: 10px; height: 10px; border-left: 2.5px solid var(--tg-link); border-bottom: 2.5px solid var(--tg-link); transform: rotate(45deg); margin: 0 6px 0 4px; flex: none; }
+.av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 16px; background: #3E8EDB; }
+.av.team { background: #C27A0E; font-size: 14px; }
+.chat-name { color: #fff; font-weight: 600; font-size: 15px; line-height: 1.2; }
+.chat-sub { color: #7D8E9E; font-size: 12.5px; line-height: 1.3; }
+.chat-sub.live { color: var(--tg-link); }
+.chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; padding: 10px 9px 8px; overflow: hidden; background: var(--tg-bg); }
+.b { max-width: 85%; padding: 6px 10px; border-radius: 16px; font-size: 14px; line-height: 1.38; color: #F1F5F9; overflow-wrap: break-word; }
+.b.in { align-self: flex-start; background: var(--tg-in); border-bottom-left-radius: 6px; }
+.b.out { align-self: flex-end; background: var(--tg-out); border-bottom-right-radius: 6px; }
+.b.wide { max-width: 96%; }
+.b strong { font-weight: 600; }
+.b .who { display: block; font-size: 13px; font-weight: 600; color: var(--tg-link); margin-bottom: 1px; }
+.b .who.h { color: #F2B04A; }
+.b .t { float: right; margin: 8px 0 -4px 10px; font-size: 11px; color: rgba(255,255,255,.42); }
+.b.out .t { color: rgba(176,214,245,.75); }
+.b.out .t::after { content: " \2713\2713"; letter-spacing: -3px; padding-right: 3px; }
+.cite { display: block; margin-top: 6px; padding: 1px 0 1px 8px; border-left: 2px solid var(--tg-link); font-size: 12.5px; color: var(--tg-link); }
+.kb { display: grid; gap: 4px; align-self: flex-start; width: 85%; }
+.kb.c2 { grid-template-columns: 1fr 1fr; }
+.kb.c3 { grid-template-columns: 1fr 1fr 1fr; width: 100%; }
+.kb span { display: block; padding: 8px 6px; border-radius: 9px; background: rgba(43,82,120,.55); color: #fff; text-align: center; font-size: 13px; font-weight: 500; }
+.kb span.on { background: #3D6E9E; }
+.sys { align-self: center; margin: 3px 0; padding: 3px 11px; border-radius: 12px; background: rgba(0,0,0,.32); color: #D6DEE6; font-size: 12.5px; text-align: center; }
+.tk { margin: 5px 0; border-radius: 10px; background: #111C27; padding: 7px 9px; font-size: 13px; line-height: 1.5; }
+.tk div { display: flex; justify-content: space-between; gap: 10px; }
+.tk em { font-style: normal; color: #8799AA; }
+.flag { display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(232,147,12,.22); color: #F6BC60; }
+.typing { display: none; align-self: flex-start; gap: 4px; padding: 12px 13px; border-radius: 16px; border-bottom-left-radius: 6px; background: var(--tg-in); }
+.typing.on { display: flex; }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: #8799AA; animation: dot 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .18s; } .typing span:nth-child(3) { animation-delay: .36s; }
+@keyframes dot { 0%, 70%, 100% { opacity: .3; } 35% { opacity: 1; } }
+.inputbar { display: flex; align-items: center; gap: 10px; padding: 9px 12px 18px; background: var(--tg-bar); color: #7D8E9E; font-size: 15px; }
+.inputbar .field { flex: 1; padding: 7px 14px; border-radius: 18px; background: var(--tg-bg); }
+.inputbar .clip, .inputbar .mic { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #5D6F80; flex: none; }
+.js .play .q:not(.show) { display: none !important; }
+.q.show { animation: rise .26s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-        @media (prefers-reduced-motion: reduce) { .q.show { animation: none; } .typing span { animation: none; } }
-        @media (max-width: 380px) { .phone, .phone.sm { height: 700px; } }
-    </style>
+/* cases */
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.case h3 { margin-bottom: 10px; }
+.case > p { color: var(--ink-2); font-size: 16px; line-height: 1.55; min-height: 4.65em; }
+.case .frame { margin-top: 24px; border-radius: 22px; overflow: hidden; background: var(--tg-bg); font-family: var(--ui); }
+.case .frame .chat-head { padding-top: 12px; }
+.case .frame .chat { justify-content: flex-start; min-height: 480px; padding: 12px 10px 14px; }
+.did { margin: 18px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ink-2); }
+.did li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid var(--line); line-height: 1.45; }
+.did li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--agent); }
+@media (max-width: 1000px) { .cases { grid-template-columns: 1fr; max-width: 520px; gap: 64px; } .case > p { min-height: 0; } .case .frame .chat { min-height: 0; } }
+
+/* handoff */
+.handoff { background: var(--surface); }
+.ho-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.ho-col { display: flex; flex-direction: column; align-items: center; }
+.ho-col > .cap { align-self: stretch; text-align: center; margin-bottom: 20px; font-size: 15px; color: var(--muted); }
+.ho-col > .cap b { display: block; color: var(--ink); font-size: 17px; }
+.tl { position: relative; margin: 96px 0 0; padding: 0; list-style: none; }
+.tl::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 30px; width: 2px; background: linear-gradient(var(--agent) 0 36%, var(--human) 36% 100%); }
+.tl li { position: relative; padding: 0 0 32px 34px; }
+.tl li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--agent); }
+.tl li.h::before { border-color: var(--human); }
+.tl li.fill::before { background: var(--human); }
+.tl time { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+.tl p { font-size: 16px; line-height: 1.45; margin-top: 2px; }
+.tl li.h strong { color: var(--human-ink); }
+.ho-points { margin-top: 80px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.ho-points div { padding: 26px 24px 0 0; }
+.ho-points div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.ho-points h3 { font-size: 18px; margin-bottom: 8px; }
+.ho-points p { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 1080px) {
+  .ho-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; gap: 48px; }
+  .tl { margin: 0; }
+  .ho-points { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .ho-points div:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 560px) { .ho-points { grid-template-columns: 1fr; } .ho-points div + div { border-left: 0; padding-left: 0; } }
+
+/* setup */
+.setup { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.steps { margin: 40px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 20px 0 20px 52px; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 18px; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.steps h3 { font-size: 18px; margin-bottom: 4px; }
+.steps p { font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.panel + .panel { margin-top: 20px; }
+.panel-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.panel-h h3 { font-size: 17px; }
+.panel-h span { font-size: 14px; color: var(--muted); }
+.src { margin: 0; padding: 6px 22px 10px; list-style: none; font-size: 15.5px; }
+.src li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.src li:last-child { border-bottom: 0; }
+.src .n { color: var(--muted); white-space: nowrap; }
+.src .api { color: var(--agent); font-weight: 600; white-space: nowrap; }
+.rules { width: 100%; border-collapse: collapse; font-size: 15px; }
+.rules th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13.5px; padding: 12px 22px 8px; }
+.rules td { padding: 11px 22px; border-top: 1px solid var(--hair); vertical-align: top; }
+.rules td:nth-child(2) { white-space: nowrap; }
+.rules td:last-child, .rules th:last-child { text-align: right; white-space: nowrap; color: var(--muted); }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 13.5px; font-weight: 600; background: var(--human-soft); color: var(--human-ink); }
+.tag.l3 { background: #E9E4F5; color: #4F3D85; }
+.tag.urgent { background: var(--human); color: #fff; }
+.night { padding: 14px 22px 18px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 960px) { .setup { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .rules th, .rules td { padding-left: 14px; padding-right: 14px; } .rules td:nth-child(2) { white-space: normal; } .src { padding: 6px 16px 10px; } }
+
+/* compare */
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.cmp { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 16px; }
+.cmp th, .cmp td { padding: 18px 24px; text-align: left; vertical-align: top; line-height: 1.45; }
+.cmp thead th { font-size: 15px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
+.cmp thead th:last-child { color: var(--ink); }
+.cmp tbody tr + tr td { border-top: 1px solid var(--hair); }
+.cmp td:first-child { font-weight: 600; width: 24%; }
+.cmp td:nth-child(2) { color: var(--muted); width: 34%; }
+.cmp td:last-child, .cmp thead th:last-child { background: #F4F8FC; }
+
+/* wins */
+.wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.wins > div { padding: 32px 32px 0 0; }
+.wins > div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+.wins h3 { font-size: 24px; margin-bottom: 18px; }
+.wins ul { margin: 0; padding: 0; list-style: none; }
+.wins li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+@media (max-width: 900px) { .wins { grid-template-columns: 1fr; } .wins > div, .wins > div + div { padding: 32px 0 0; border-left: 0; } }
+
+/* report */
+.report-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.report-grid > div > ul { margin: 28px 0 0; padding: 0; list-style: none; }
+.report-grid > div > ul li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.kpis div { padding: 18px 22px; }
+.kpis div + div { border-left: 1px solid var(--line); }
+.kpis span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.3; }
+.kpis b { display: block; margin-top: 4px; font-size: 30px; letter-spacing: -0.02em; }
+.rep-body { display: grid; grid-template-columns: 1fr 1fr; }
+.rep-body > div { padding: 20px 22px; }
+.rep-body > div + div { border-left: 1px solid var(--line); }
+.rep-body h4, .gaps h4 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+.cols { display: flex; align-items: flex-end; gap: 9px; height: 130px; }
+.cols div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+.cols i { display: block; border-radius: 3px; }
+.cols i.h { background: var(--human); }
+.cols i.a { background: var(--agent); }
+.days { display: flex; gap: 9px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.days span { flex: 1; text-align: center; }
+.legend { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; background: var(--agent); }
+.legend span.h::before { background: var(--human); }
+.topics { margin: 0; padding: 0; list-style: none; font-size: 14.5px; }
+.topics li { padding: 5px 0; }
+.topics div { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.topics div span:last-child { color: var(--muted); }
+.topics s { display: block; height: 6px; border-radius: 3px; background: var(--agent-soft); text-decoration: none; overflow: hidden; }
+.topics s::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--agent); border-radius: 3px; }
+.gaps { border-top: 1px solid var(--line); padding: 18px 22px 20px; background: #FFFAF2; }
+.gaps h4 { margin-bottom: 8px; color: var(--human-ink); }
+.gaps ul { margin: 0; padding: 0; list-style: none; }
+.gaps li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; font-size: 14.5px; border-top: 1px solid #F1E6D3; }
+.gaps .n { color: var(--muted); white-space: nowrap; }
+.gaps .add { font-weight: 600; color: var(--agent); white-space: nowrap; }
+.sample { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 960px) { .report-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpis div:nth-child(3) { border-left: 0; }
+  .kpis div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .rep-body { grid-template-columns: 1fr; }
+  .rep-body > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .gaps li { flex-direction: column; gap: 2px; }
+}
+
+/* guardrails */
+.guard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; margin: 0; }
+.guard div { padding: 24px 0; border-top: 1px solid var(--line); }
+.guard dt { font-weight: 700; font-size: 19px; letter-spacing: -0.01em; margin-bottom: 6px; }
+.guard dd { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; max-width: 34em; }
+@media (max-width: 800px) { .guard { grid-template-columns: 1fr; } }
+.fit { margin-top: 56px; }
+.fit p { font-weight: 600; margin-bottom: 12px; }
+.fit ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.fit li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; color: var(--ink-2); }
+
+/* faq */
+.faq-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 64px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 400; font-size: 26px; line-height: 1; color: var(--muted); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 24px; color: var(--ink-2); max-width: 40em; }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* cta */
+.cta { background: var(--ink); color: #fff; padding: 120px 0; }
+.cta-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; align-items: end; }
+.cta h2 { font-size: clamp(34px, 4.6vw, 58px); letter-spacing: -0.03em; }
+.cta p { color: #B5C2CE; font-size: 18px; line-height: 1.55; margin-top: 22px; max-width: 34em; }
+.cta .mail { margin-top: 16px; font-size: 15px; color: #8EA0B1; }
+@media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr; gap: 32px; } }
+footer { background: var(--ink); color: #8EA0B1; font-size: 14px; border-top: 1px solid #263646; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; padding-bottom: 32px; }
+footer a { color: #C9D3DC; text-decoration: none; }
+footer a:hover { color: #fff; }
+footer nav { display: flex; gap: 20px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .sect, .cta { padding: 84px 0; }
+  .wrap { padding: 0 18px; }
+  .lede { font-size: 18px; }
+  .hero { padding: 44px 0 72px; }
+  .phone, .phone.tall { height: 720px; }
+  .btn { width: 100%; }
+  .nav .btn { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .q.show { animation: none; } .typing span { animation: none; } }
+</style>
 <!-- pixid-org-jsonld:start -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://www.pixid.studio/#org",
-      "name": "PixID Studio",
-      "url": "https://www.pixid.studio/",
-      "founder": {
-        "@type": "Person",
-        "name": "Pavel Veselov"
-      },
-      "sameAs": [
-        "https://www.webmorp.art/",
-        "https://www.pixid.studio/",
-        "https://prep2go.study/",
-        "https://www.emigro.online/",
-        "https://uaeproperty.vip/",
-        "https://truve.online/",
-        "https://bench.energy/",
-        "https://pveselov.space/",
-        "https://uniprep2go.study/",
-        "https://sbunkov.ru/",
-        "https://inoutcreator.com/",
-        "https://climaporto.pt/",
-        "https://github.com/marfa77"
-      ]
-    }
-    </script>
 <!-- pixid-org-jsonld:end -->
 </head>
-<body class="font-body bg-white text-gray-900 antialiased">
+<body>
 
-    <header class="fixed top-0 inset-x-0 z-50 bg-surface-dark/90 backdrop-blur-md border-b border-white/5">
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-            <a href="/" class="text-xl font-heading font-bold text-white">webmorp<span class="text-brand">.art</span></a>
-            <div class="flex items-center gap-5 text-sm">
-                <a href="#demo" class="text-white/60 hover:text-white hidden md:inline">Демо</a>
-                <a href="#escalation" class="text-white/60 hover:text-white hidden md:inline">Эскалация</a>
-                <a href="#compare" class="text-white/60 hover:text-white hidden md:inline">Сравнение</a>
-                <a href="#faq" class="text-white/60 hover:text-white hidden md:inline">FAQ</a>
-                <a href="#contact" class="bg-brand hover:bg-brand-light text-white px-5 py-2.5 rounded-full font-semibold transition-colors">Обсудить бота</a>
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="brand">webmorp.art <span>support agent</span></a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#cases">What it handles</a>
+      <a href="#handoff">Human handoff</a>
+      <a href="#setup">Setup</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-primary">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Support that answers at 3&nbsp;a.m. and knows when to call a person.</h1>
+      <p class="lede">We load your whole knowledge base and escalation rules into an AI agent that lives in your Telegram bot. It resolves routine questions on its own, day and night. When a case needs a human, it brings in the right person on your team with a summary, so the customer never has to repeat themselves.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get a demo on your questions</a>
+        <a href="#handoff" class="btn btn-ghost">See a human handoff</a>
+      </div>
+      <div class="hero-note">
+        <p><b>Always on</b>Nights, weekends and holidays, in the language each customer writes in.</p>
+        <p><b>Grounded</b>Answers only from your documents and cites the rule it used.</p>
+        <p><b>Escalates</b>Money, safety, complaints or doubt go straight to your people.</p>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="clock" aria-hidden="true"><b>03:12</b><span>Saturday, office closed</span></div>
+      <div class="phone play" role="img" aria-label="Telegram conversation: at 3:12 a.m. a customer asks to pause an e-bike subscription and the agent confirms the pause in under a minute.">
+        <div class="screen">
+          <div class="sbar"><span>03:12</span><i><span class="sig"><s></s><s></s><s></s><s></s></span><span class="bat"></span></i></div>
+          <div class="chat-head"><span class="back"></span><div class="av">B</div><div><div class="chat-name">Brisk Support</div><div class="chat-sub live">bot</div></div></div>
+          <div class="chat">
+            <div class="b out q">Hi! Can I pause my subscription? I’m travelling for 3 weeks<span class="t">03:12</span></div>
+            <div class="b in q">Of course. You can pause for 7 to 60 days, free once per quarter. Return the bike to any Brisk point before the pause starts.<br><br>Pause from <strong>8 December</strong> for 21 days?<span class="cite">Subscription terms, 4.2</span><span class="t">03:12</span></div>
+            <div class="kb c2 q" data-typing="0"><span class="on">Yes, from 8 Dec</span><span>Pick another date</span></div>
+            <div class="b out q" data-wait="500">Yes, from 8 Dec<span class="t">03:12</span></div>
+            <div class="b in q">Done. Your subscription is paused <strong>8–29 December</strong> and you won’t be charged.<br><br>Nearest drop-off: Haarlemmerstraat 12, open today until 22:00. I’ll remind you on the 7th.<span class="t">03:13</span></div>
+            <div class="b out q">Perfect, thanks!<span class="t">03:13</span></div>
+            <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <div class="inputbar"><span class="clip"></span><span class="field">Message</span><span class="mic"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <h2>Not a menu of buttons. An agent that works the case.</h2>
+      <p class="lede">It understands questions in the customer’s own words, looks up their data, asks follow-up questions and takes the actions your rules allow. None of these three conversations needed anyone from the team.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case">
+        <h3>Looks up the order</h3>
+        <p>Recognises the customer by their Telegram account, checks the delivery, applies your late-delivery rule and reschedules.</p>
+        <div class="frame">
+          <div class="chat-head"><span class="back"></span><div class="av">B</div><div><div class="chat-name">Brisk Support</div><div class="chat-sub live">bot</div></div></div>
+          <div class="chat">
+            <div class="b out">where is my bike?? delivery was today, I’ve been waiting 2 hours<span class="t">13:58</span></div>
+            <div class="b in">Sorry about the wait. Here’s your order:
+              <div class="tk"><div><em>Order</em><span>51870</span></div><div><em>Status</em><span>With courier</span></div><div><em>Arrives</em><strong>14:20–14:40</strong></div></div>
+              Delivery on your next order is free. It’s already on your account.<span class="t">13:58</span></div>
+            <div class="kb c2"><span>Call courier</span><span class="on">Reschedule</span></div>
+            <div class="b out">Reschedule<span class="t">13:59</span></div>
+            <div class="kb c3"><span>16–17</span><span class="on">18–19</span><span>Tomorrow</span></div>
+            <div class="b in">Moved to <strong>18:00–19:00</strong>. The courier knows, and I’ll message you when he sets off.<span class="t">13:59</span></div>
+          </div>
+        </div>
+        <ul class="did"><li>Read the order status through your API</li><li>Applied rule 3.4: over an hour late means free delivery</li><li>Rescheduled, an action your rules allow</li></ul>
+      </article>
+
+      <article class="case">
+        <h3>Walks through a fix</h3>
+        <p>Turns your manuals into a guided conversation. If it doesn’t work, the workshop gets a ticket with every step already tried.</p>
+        <div class="frame">
+          <div class="chat-head"><span class="back"></span><div class="av">B</div><div><div class="chat-name">Brisk Support</div><div class="chat-sub live">bot</div></div></div>
+          <div class="chat">
+            <div class="b out">Motor won’t turn on and I need to get to work<span class="t">08:04</span></div>
+            <div class="b in">Let’s sort it out. What is the light on the battery doing?<span class="t">08:04</span></div>
+            <div class="kb c3"><span class="on">Red, flashing</span><span>Off</span><span>Green</span></div>
+            <div class="b in">That’s the cold protection. It was −6&nbsp;°C last night.<br><br>1. Remove the battery<br>2. Keep it indoors for 30–40 min<br>3. Refit it and hold the button for 3 s<span class="cite">Manual K-2, status lights</span><span class="t">08:05</span></div>
+            <div class="kb c2"><span class="on">It works</span><span>Still broken</span></div>
+            <div class="b in">Great. In winter, take the battery inside overnight.<span class="t">08:47</span></div>
+          </div>
+        </div>
+        <ul class="did"><li>Asked one question to narrow it down</li><li>Matched the answer to the manual</li><li>Checked back 40 minutes later on its own</li></ul>
+      </article>
+
+      <article class="case">
+        <h3>Replies in their language</h3>
+        <p>Your knowledge base can be in one language. The agent answers in the customer’s, and your team still gets summaries in yours.</p>
+        <div class="frame">
+          <div class="chat-head"><span class="back"></span><div class="av">B</div><div><div class="chat-name">Brisk Support</div><div class="chat-sub live">bot</div></div></div>
+          <div class="chat">
+            <div class="b out">Hola, estoy de visita 4 días. ¿Puedo alquilar una bici sin suscripción mensual?<span class="t">11:20</span></div>
+            <div class="b in">¡Bienvenido! Sí, el alquiler corto es de 1 a 14 días, sin suscripción. Trae tu pasaporte y una tarjeta para el depósito reembolsable.<span class="cite">Short-term rental rules, 1–2</span><span class="t">11:20</span></div>
+            <div class="kb"><span class="on">Haarlemmerstraat 12</span><span>Damrak 30</span></div>
+            <div class="b out">¿El casco está incluido?<span class="t">11:21</span></div>
+            <div class="b in">Sí, casco y candado gratis. Te he reservado una bici en Haarlemmerstraat 12 hasta las 13:00. Muestra este chat en el mostrador.<span class="t">11:21</span></div>
+          </div>
+        </div>
+        <ul class="did"><li>Answered in Spanish from English rules</li><li>Reserved a bike at the chosen point</li><li>Logged the conversation in English</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sect handoff" id="handoff">
+  <div class="wrap">
+    <div class="head">
+      <h2>When a person is needed, they join in minutes and already know everything.</h2>
+      <p class="lede">The agent doesn’t try to deflect a customer who needs help. It recognises a serious case, follows your escalation lines and hands the right person a ready-made brief.</p>
+    </div>
+
+    <div class="ho-grid">
+      <div class="ho-col">
+        <p class="cap"><b>The customer</b>in your support bot</p>
+        <div class="phone tall" role="img" aria-label="Customer chat: a customer reports a traffic accident; the agent responds with care and a human specialist joins two minutes later.">
+          <div class="screen">
+            <div class="sbar"><span>19:42</span><i><span class="sig"><s></s><s></s><s></s><s></s></span><span class="bat"></span></i></div>
+            <div class="chat-head"><span class="back"></span><div class="av">B</div><div><div class="chat-name">Brisk Support</div><div class="chat-sub live">bot and Maria</div></div></div>
+            <div class="chat">
+              <div class="b out">a car hit me at a crossing, the bike is wrecked. I’m at the ER now. do I have to pay for the repair??<span class="t">19:42</span></div>
+              <div class="b in">Sofia, I’m so sorry. Your health comes first, please don’t worry about the bike.<br><br>I’m bringing in a senior specialist now. She can see everything, so you won’t need to explain again.<span class="t">19:42</span></div>
+              <div class="sys">Maria from Brisk joined the chat</div>
+              <div class="b in"><span class="who h">Maria, Brisk</span>Sofia, I’m here. The bike is insured, so you won’t pay for the repair. I’ve paused your billing.<br><br>When you can, send a photo of the ER note. I’ll handle the rest.<span class="t">19:44</span></div>
+              <div class="b out">thank you so much<span class="t">19:45</span></div>
             </div>
-        </nav>
-    </header>
+            <div class="inputbar"><span class="clip"></span><span class="field">Message</span><span class="mic"></span></div>
+          </div>
+        </div>
+      </div>
 
-    <main class="pt-16">
+      <ol class="tl" aria-label="What happened, second by second">
+        <li><time>19:42:05</time><p>The message arrives. The agent reads an injury, an accident and a question about money.</p></li>
+        <li><time>19:42:06</time><p>It matches rule 7.1: accident with injury, reply within 5 minutes, repair covered by insurance.</p></li>
+        <li class="h"><time>19:42:07</time><p><strong>Routed to the L2 shift</strong> with an urgent flag and a written brief.</p></li>
+        <li class="h"><time>19:43:47</time><p><strong>Maria takes the case</strong> with one tap in the team’s Telegram group.</p></li>
+        <li class="h fill"><time>19:44:10</time><p><strong>The customer hears from a person</strong> who already knows the policy, the account and what happened.</p></li>
+      </ol>
 
-        <!-- ================= HERO ================= -->
-        <section class="bg-surface-dark hero-gradient pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
-                <div>
-                    <p class="inline-flex items-center gap-2 text-sm font-semibold text-brand-light bg-brand/10 border border-brand/20 rounded-full px-4 py-1.5 mb-6">
-                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> AI-поддержка в Telegram · 24/7
-                    </p>
-                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.05rem] font-bold text-white leading-[1.1] mb-6">
-                        Ваши клиенты получают ответ <span class="gradient-text whitespace-nowrap">за секунды.</span><br>
-                        Ваша команда — только то, что требует человека.
-                    </h1>
-                    <p class="text-lg text-white/60 leading-relaxed mb-8 max-w-xl">
-                        Мы загружаем в AI-агента всю вашу базу знаний, правила и линии эскалации. Он отвечает пользователям прямо в Telegram днём и ночью, решает типовые вопросы сам, а сложные случаи передаёт нужному сотруднику — с готовым резюме, чтобы клиенту не пришлось ничего повторять.
-                    </p>
-                    <div class="flex flex-wrap gap-4 mb-10">
-                        <a href="#contact" class="bg-brand hover:bg-brand-light text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/30">Обсудить бота для нас</a>
-                        <a href="#demo" class="text-white/80 hover:text-white px-6 py-4 rounded-xl text-lg font-medium border border-white/10 hover:border-white/25 transition-colors">Смотреть демо ↓</a>
-                    </div>
-                    <dl class="grid grid-cols-3 gap-3 max-w-lg">
-                        <div class="glass rounded-2xl p-4"><dt class="text-xs text-white/40 mb-1">Работает</dt><dd class="font-heading text-xl font-bold text-white">24/7/365</dd></div>
-                        <div class="glass rounded-2xl p-4"><dt class="text-xs text-white/40 mb-1">Первый ответ</dt><dd class="font-heading text-xl font-bold text-white">секунды</dd></div>
-                        <div class="glass rounded-2xl p-4"><dt class="text-xs text-white/40 mb-1">Сложный случай</dt><dd class="font-heading text-xl font-bold text-white">→ человеку</dd></div>
-                    </dl>
-                </div>
-
-                <div class="relative flex justify-center">
-                    <div class="absolute -top-4 left-0 sm:left-2 z-10 bg-[#141428] border border-white/10 rounded-xl px-3 py-2 text-xs text-white/80 shadow-lg">🌙 Суббота, 03:12 — офис закрыт</div>
-                    <div class="absolute bottom-40 left-0 sm:-left-2 z-10 bg-[#0c2418] border border-green-400/30 text-green-300 rounded-xl px-3 py-2 text-xs font-semibold shadow-xl">⚡ Решено за 40 секунд</div>
-                    <div class="phone" data-chat data-loop>
-                        <div class="screen">
-                            <div class="sbar"><span>03:12</span><i>▮▮▮ 5G ▭</i></div>
-                            <div class="tg-head">
-                                <span class="tg-back">‹</span>
-                                <div class="ava">К</div>
-                                <div><div class="tg-name">Крутим · Поддержка</div><div class="tg-sub on">бот · отвечает мгновенно</div></div>
-                            </div>
-                            <div class="tg-body">
-                                <div class="m out q">Привет! Можно поставить подписку на паузу? Уезжаю на 3 недели<span class="t">03:12</span></div>
-                                <div class="m in q">Да, конечно 👌 Пауза — от 7 до 60 дней, бесплатно один раз в квартал. Велосипед нужно сдать в любой пункт до начала паузы.<br><br>Поставить паузу с <b>8 декабря</b> на 21 день?<span class="src">📄 Правила подписки, п. 4.2</span><span class="t">03:12</span></div>
-                                <div class="kb c2 q" data-typing="0"><span class="hit">Да, с 8 декабря</span><span>Другая дата</span></div>
-                                <div class="m out q" data-wait="500">Да, с 8 декабря<span class="t">03:12</span></div>
-                                <div class="m in q">Готово ✅<br>Пауза: <b>8 – 29 декабря</b>, списаний не будет.<br><br>Ближайший пункт сдачи — ул. Рубинштейна, 12, сегодня до 22:00. Напомню вам 7-го вечером.<span class="t">03:13</span></div>
-                                <div class="m out q">Супер, спасибо!! 🙏<span class="t">03:13</span></div>
-                                <div class="typing"><span></span><span></span><span></span></div>
-                            </div>
-                            <div class="tg-input"><span>📎</span><span class="f">Сообщение</span><span>🎤</span></div>
-                        </div>
-                    </div>
-                </div>
+      <div class="ho-col">
+        <p class="cap"><b>Your team</b>in the shift’s Telegram group</p>
+        <div class="phone tall" role="img" aria-label="Team group chat: the agent posts an urgent escalation brief, Maria takes it and asks the agent to draft an insurance claim.">
+          <div class="screen">
+            <div class="sbar"><span>19:42</span><i><span class="sig"><s></s><s></s><s></s><s></s></span><span class="bat"></span></i></div>
+            <div class="chat-head"><span class="back"></span><div class="av team">L2</div><div><div class="chat-name">Brisk L2 shift</div><div class="chat-sub">5 members</div></div></div>
+            <div class="chat">
+              <div class="b in wide"><span class="who">Support agent</span><span class="flag">Urgent: accident with injury</span>
+                <div class="tk"><div><em>Customer</em><span>Sofia R.</span></div><div><em>Plan</em><span>City, 7 months</span></div><div><em>Insurance</em><span>Active</span></div></div>
+                <strong>What happened:</strong> hit by a car, now at the ER, bike wrecked. Asks if she pays for repair. Very stressed.<br><strong>Rule:</strong> 7.1, insurance covers it, reply within 5 min.<br><strong>Done so far:</strong> reassured her, promised a specialist.<span class="t">19:42</span></div>
+              <div class="kb c2" style="width:96%"><span class="on">Take it</span><span>Send to L3 legal</span></div>
+              <div class="sys">Maria took the case in 1 min 40 s</div>
+              <div class="b out"><span class="who">Maria</span>On it. Agent, please draft the insurance claim<span class="t">19:44</span></div>
+              <div class="b in"><span class="who">Support agent</span>Draft ready: claim_51870.pdf, with her details and the time of the report filled in.<span class="t">19:44</span></div>
             </div>
-            <p class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 text-xs text-white/30">На экранах — демо для вымышленной компании «Крутим» (подписка на электровелосипеды). Для вашего бизнеса агент отвечает по вашим правилам, тону и данным.</p>
-        </section>
+            <div class="inputbar"><span class="clip"></span><span class="field">Message</span><span class="mic"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <!-- ================= BEFORE / AFTER ================= -->
-        <section class="py-20 sm:py-24 bg-gray-50">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Один и тот же вопрос</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight">Клиенту нужен ответ сейчас, а не «в течение двух рабочих дней»</h2>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Classic -->
-                    <div class="rounded-3xl bg-white border border-gray-200 p-6 sm:p-8">
-                        <div class="flex items-center justify-between mb-5">
-                            <h3 class="font-heading text-lg font-bold text-gray-500">Обычная поддержка</h3>
-                            <span class="text-xs font-semibold bg-red-50 text-red-600 px-3 py-1 rounded-full">ждать 1–2 дня</span>
-                        </div>
-                        <div class="mail mb-3">
-                            <div class="px-4 py-3 border-b border-gray-100 flex justify-between text-xs text-gray-400"><span>support@krutim.example</span><span>сб, 03:14</span></div>
-                            <div class="px-4 py-4 space-y-2">
-                                <p class="font-semibold text-gray-800">Ваше обращение №48213 принято</p>
-                                <p class="text-gray-500">Здравствуйте! Мы получили ваше письмо. Специалист ответит в порядке очереди в течение 2 рабочих дней. Время работы поддержки: пн–пт, 10:00–19:00.</p>
-                                <p class="text-gray-400 text-xs">Это автоматическое сообщение, отвечать на него не нужно.</p>
-                            </div>
-                        </div>
-                        <div class="mail mb-6">
-                            <div class="px-4 py-3 border-b border-gray-100 flex justify-between text-xs text-gray-400"><span>support@krutim.example</span><span>вт, 16:40</span></div>
-                            <div class="px-4 py-4">
-                                <p class="text-gray-500">Здравствуйте! Уточните, пожалуйста, номер договора и даты, на которые хотите поставить паузу…</p>
-                            </div>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-gray-600">
-                            <li class="flex gap-3"><span class="text-red-500">✕</span> Ответ через 3 дня — клиент уже уехал, абонентка списалась</li>
-                            <li class="flex gap-3"><span class="text-red-500">✕</span> Оператор полдня отвечает на одни и те же вопросы</li>
-                            <li class="flex gap-3"><span class="text-red-500">✕</span> Ночью и в выходные очередь просто копится</li>
-                        </ul>
-                    </div>
-                    <!-- Bot -->
-                    <div class="rounded-3xl bg-surface-dark p-6 sm:p-8 text-white relative overflow-hidden">
-                        <div class="absolute inset-0 hero-gradient opacity-80 pointer-events-none"></div>
-                        <div class="relative">
-                            <div class="flex items-center justify-between mb-5">
-                                <h3 class="font-heading text-lg font-bold">AI-агент в Telegram + ваша команда</h3>
-                                <span class="text-xs font-semibold bg-green-400/15 text-green-300 px-3 py-1 rounded-full">40 секунд</span>
-                            </div>
-                            <div class="rounded-2xl overflow-hidden border border-white/10 mb-6">
-                                <div class="tg-body" style="justify-content:flex-start;padding:14px 12px">
-                                    <div class="m out">Можно поставить подписку на паузу? Уезжаю на 3 недели<span class="t">03:12</span></div>
-                                    <div class="m in">Да 👌 Поставить паузу с 8 по 29 декабря? Велосипед можно сдать на Рубинштейна, 12.<span class="src">📄 Правила подписки, п. 4.2</span><span class="t">03:12</span></div>
-                                    <div class="m out">Да, ставь<span class="t">03:12</span></div>
-                                    <div class="m in">Готово ✅ Списаний не будет, напомню 7-го вечером.<span class="t">03:13</span></div>
-                                </div>
-                            </div>
-                            <ul class="space-y-2.5 text-sm text-white/70">
-                                <li class="flex gap-3"><span class="text-green-400">✓</span> Вопрос решён сразу — в мессенджере, где клиент и так сидит</li>
-                                <li class="flex gap-3"><span class="text-green-400">✓</span> Действие выполнено по вашему регламенту, со ссылкой на правило</li>
-                                <li class="flex gap-3"><span class="text-green-400">✓</span> Операторы утром видят итог, а не очередь из 60 писем</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+    <div class="ho-points">
+      <div><h3>A brief, not a ticket</h3><p>Who the customer is, what happened, what was already done and what your rules say.</p></div>
+      <div><h3>The right person</h3><p>Routed by topic, priority and time of day, exactly as your escalation lines describe.</p></div>
+      <div><h3>An assistant for your team</h3><p>Operators ask the agent to find a rule, check an account or draft a document.</p></div>
+      <div><h3>No case left waiting</h3><p>If nobody takes it within the agreed time, the agent reminds the shift and moves it up a line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="setup">
+  <div class="wrap setup">
+    <div>
+      <h2>It knows what your best support person knows.</h2>
+      <p class="lede after-h2">We do the setup. You give us access to your materials and approve the answers before anything goes live.</p>
+      <ol class="steps">
+        <li><h3>Review call</h3><p>Which questions come in most, who owns what, and which actions the agent may take on its own.</p></li>
+        <li><h3>Knowledge base and escalation lines</h3><p>We gather knowledge from your sources and set up lines, response times and the team group.</p></li>
+        <li><h3>Test on your real questions</h3><p>We run the agent through your past conversations. Your team corrects answers until they sound like you.</p></li>
+        <li><h3>Launch and ongoing care</h3><p>The bot goes live for customers. Every week you get a report, and we keep the knowledge base current.</p></li>
+      </ol>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-h"><h3>Knowledge sources</h3><span>Synced today at 09:00</span></div>
+        <ul class="src">
+          <li><span>Help centre on the website</span><span class="n">142 articles</span></li>
+          <li><span>Subscription terms (PDF)</span><span class="n">18 pages</span></li>
+          <li><span>Support playbook in Notion</span><span class="n">37 pages</span></li>
+          <li><span>Pricing and delivery zones</span><span class="n">4 sheets</span></li>
+          <li><span>Past support conversations</span><span class="n">11,400 chats</span></li>
+          <li><span>Orders and subscriptions API</span><span class="api">Read-only</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h3>Escalation lines</h3><span>L2 shift works 09:00–23:00</span></div>
+        <table class="rules">
+          <thead><tr><th scope="col">When</th><th scope="col">Goes to</th><th scope="col">Reply within</th></tr></thead>
+          <tbody>
+            <tr><td>Customer asks for a person</td><td><span class="tag">L2 shift</span></td><td>5 min</td></tr>
+            <tr><td>No answer in the knowledge base, or low confidence</td><td><span class="tag">L2 shift</span></td><td>15 min</td></tr>
+            <tr><td>Refund over €100</td><td><span class="tag">L2 senior</span></td><td>30 min</td></tr>
+            <tr><td>Accident, injury or safety risk</td><td><span class="tag urgent">L2 urgent + call</span></td><td>5 min</td></tr>
+            <tr><td>Fault not fixed by troubleshooting</td><td><span class="tag l3">L3 workshop</span></td><td>2 h</td></tr>
+            <tr><td>Legal claim or personal data request</td><td><span class="tag l3">L3 legal</span></td><td>1 day</td></tr>
+          </tbody>
+        </table>
+        <p class="night">At night, when L2 is offline, the agent collects the details, opens a case and tells the customer when a person will reply. Urgent cases go to the on-call phone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="compare">
+  <div class="wrap">
+    <div class="head"><h2>How it compares with a typical support desk</h2></div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="vh">Aspect</span></th><th scope="col">Typical support desk</th><th scope="col">AI agent with your team</th></tr></thead>
+        <tbody>
+          <tr><td>First reply</td><td>Hours or days</td><td>Seconds, at any hour</td></tr>
+          <tr><td>Nights and weekends</td><td>An auto-reply and a queue</td><td>Resolves the question; urgent cases reach on-call</td></tr>
+          <tr><td>Peak days</td><td>The queue grows and customers get angry</td><td>No queue, hundreds of conversations at once</td></tr>
+          <tr><td>Repeat questions</td><td>Fill most of an operator’s day</td><td>Handled by the agent, rarely seen by people</td></tr>
+          <tr><td>Hard cases</td><td>Buried in the general queue</td><td>Sent straight to the right person, with a brief and priority</td></tr>
+          <tr><td>What the customer repeats</td><td>Order number, the problem, the problem again</td><td>Nothing: the history is already with the operator</td></tr>
+          <tr><td>Consistency</td><td>Depends on who is on shift</td><td>The same rules every time, with the source cited</td></tr>
+          <tr><td>New hires</td><td>Weeks of training</td><td>The agent looks up rules for them in the chat</td></tr>
+          <tr><td>Where it happens</td><td>Email, web forms, a separate ticket portal</td><td>Telegram, for customers and for your team</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <div class="head">
+      <h2>Everyone comes out ahead.</h2>
+      <p class="lede">The agent doesn’t replace your support team. It takes the routine off their plate so people spend their time where a person makes the difference.</p>
+    </div>
+    <div class="wins">
+      <div>
+        <h3>Your customers</h3>
+        <ul>
+          <li>Get an answer straight away, even at 3 a.m.</li>
+          <li>Stay in Telegram, with no forms or hold music</li>
+          <li>See the problem solved, not “forwarded to a specialist”</li>
+          <li>Meet a person who already knows the story, when one is needed</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Your support team</h3>
+        <ul>
+          <li>Stops answering the same question a hundred times a day</li>
+          <li>Works on the cases that matter, with a brief ready</li>
+          <li>Skips night shifts spent on “how do I pause”</li>
+          <li>Has an assistant that finds rules and drafts documents</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Your business</h3>
+        <ul>
+          <li>Offers 24/7 support without hiring a night shift</li>
+          <li>Grows its customer base faster than its headcount</li>
+          <li>Loses fewer customers to slow replies</li>
+          <li>Sees what customers struggle with, week by week</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap report-grid">
+    <div>
+      <h2>See what customers ask, and what your knowledge base is missing.</h2>
+      <p class="lede after-h2">A weekly report arrives in Telegram: what the agent resolved, what went to people, which topics are rising and which questions still have no answer.</p>
+      <ul>
+        <li>Knowledge gaps surface on their own. You write the answer once.</li>
+        <li>A spike in one complaint is visible on the first day.</li>
+        <li>The share the agent resolves grows with the knowledge base.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-h"><h3>Weekly support report</h3><span>25 Nov – 1 Dec</span></div>
+        <div class="kpis">
+          <div><span>Resolved by agent</span><b>78%</b></div>
+          <div><span>Median first reply</span><b>6 s</b></div>
+          <div><span>Handed to people</span><b>22%</b></div>
+          <div><span>Customer rating</span><b>4.8</b></div>
+        </div>
+        <div class="rep-body">
+          <div>
+            <h4>Conversations per day</h4>
+            <div class="cols" aria-hidden="true">
+              <div><i class="h" style="height:16px"></i><i class="a" style="height:52px"></i></div>
+              <div><i class="h" style="height:20px"></i><i class="a" style="height:65px"></i></div>
+              <div><i class="h" style="height:18px"></i><i class="a" style="height:58px"></i></div>
+              <div><i class="h" style="height:23px"></i><i class="a" style="height:76px"></i></div>
+              <div><i class="h" style="height:21px"></i><i class="a" style="height:70px"></i></div>
+              <div><i class="h" style="height:27px"></i><i class="a" style="height:94px"></i></div>
+              <div><i class="h" style="height:25px"></i><i class="a" style="height:87px"></i></div>
             </div>
-        </section>
+            <div class="days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="legend"><span>Agent</span><span class="h">People</span></div>
+          </div>
+          <div>
+            <h4>Top topics</h4>
+            <ul class="topics">
+              <li><div><span>Pausing or cancelling</span><span>21%</span></div><s style="--w:100%"></s></li>
+              <li><div><span>Delivery status</span><span>17%</span></div><s style="--w:81%"></s></li>
+              <li><div><span>Charging and battery</span><span>14%</span></div><s style="--w:67%"></s></li>
+              <li><div><span>Payments and invoices</span><span>11%</span></div><s style="--w:52%"></s></li>
+              <li><div><span>Faults and repairs</span><span>9%</span></div><s style="--w:43%"></s></li>
+            </ul>
+          </div>
+        </div>
+        <div class="gaps">
+          <h4>No answer in the knowledge base yet</h4>
+          <ul>
+            <li><span>“Can I fit a child seat?” <span class="n">asked 23 times</span></span><span class="add">Add answer</span></li>
+            <li><span>“Do you deliver outside the city?” <span class="n">11 times</span></span><span class="add">Add answer</span></li>
+            <li><span>“Can I transfer my plan to a friend?” <span class="n">8 times</span></span><span class="add">Add answer</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="sample">Sample report with illustrative numbers.</p>
+    </div>
+  </div>
+</section>
 
-        <!-- ================= HOW IT WORKS ================= -->
-        <section id="how" class="py-20 sm:py-28 bg-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-14">
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Как это устроено</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Агент знает всё, что знает ваш лучший сотрудник поддержки</h2>
-                    <p class="text-gray-500 text-lg">Мы собираем ваши знания в одну базу, описываем, кому и когда передавать диалог, и подключаем всё к Telegram. Дальше агент работает сам, а вы видите каждый разговор.</p>
-                </div>
+<section class="sect">
+  <div class="wrap">
+    <div class="head">
+      <h2>It doesn’t make things up. When it doesn’t know, it calls a person.</h2>
+      <p class="lede">The usual worry about AI in support is that it will promise something it shouldn’t. So we build the agent around your rules, not around general knowledge.</p>
+    </div>
+    <dl class="guard">
+      <div><dt>Answers from your knowledge base only</dt><dd>Every answer is grounded in your materials and shows its source. What isn’t in the base, it doesn’t invent.</dd></div>
+      <div><dt>Escalates when unsure</dt><dd>Low confidence, money, health, complaints or a request for a person: the conversation goes to your team.</dd></div>
+      <div><dt>Takes only the actions you allow</dt><dd>Rescheduling a delivery can be automatic. Refunds can stay with people. You decide the list.</dd></div>
+      <div><dt>Every conversation is visible</dt><dd>Open any chat, rate the answer, or take over a conversation while it’s happening.</dd></div>
+      <div><dt>Speaks in your voice</dt><dd>Formal or casual, short or detailed. The agent follows the tone your brand already uses.</dd></div>
+      <div><dt>Updates the same day</dt><dd>Change a price or a rule and the agent uses the new one that day. No retraining sessions.</dd></div>
+    </dl>
+    <div class="fit">
+      <p>Works especially well for</p>
+      <ul>
+        <li>Online stores and delivery</li><li>Subscription services</li><li>Apps and SaaS</li><li>Online schools</li><li>Hotels, rentals and travel</li><li>Clinics and booking-based services</li><li>Fintech and payments</li><li>Telegram communities and clubs</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <!-- Step 1: KB -->
-                    <div>
-                        <div class="flex items-center gap-3 mb-4"><span class="w-9 h-9 rounded-full bg-brand text-white font-bold grid place-items-center">1</span><h3 class="font-heading text-xl font-bold">Кормим агенту всю базу знаний</h3></div>
-                        <p class="text-gray-500 mb-6">Сайт, справочный центр, PDF-договоры, регламенты в Notion или Google Docs, таблицы тарифов, история переписки поддержки. Если базы нет — соберём её из того, что есть.</p>
-                        <div class="win">
-                            <div class="win-bar"><span class="d bg-red-400/80"></span><span class="d bg-yellow-400/80"></span><span class="d bg-green-400/80"></span><span class="url">База знаний · Крутим</span></div>
-                            <div class="p-5">
-                                <div class="flex items-center justify-between mb-4">
-                                    <p class="font-semibold">Источники</p>
-                                    <span class="text-xs text-white/40">обновлено сегодня, 09:00</span>
-                                </div>
-                                <ul class="space-y-2.5 text-sm">
-                                    <li class="flex items-center justify-between gap-3 bg-white/[.03] rounded-xl px-3 py-2.5"><span>🌐 Справочный центр на сайте</span><span class="text-white/50 text-xs">142 статьи <b class="ok ml-1">✓</b></span></li>
-                                    <li class="flex items-center justify-between gap-3 bg-white/[.03] rounded-xl px-3 py-2.5"><span>📄 Правила подписки.pdf</span><span class="text-white/50 text-xs">18 стр. <b class="ok ml-1">✓</b></span></li>
-                                    <li class="flex items-center justify-between gap-3 bg-white/[.03] rounded-xl px-3 py-2.5"><span>🗂 Регламенты поддержки (Notion)</span><span class="text-white/50 text-xs">37 стр. <b class="ok ml-1">✓</b></span></li>
-                                    <li class="flex items-center justify-between gap-3 bg-white/[.03] rounded-xl px-3 py-2.5"><span>📊 Тарифы и зоны доставки.xlsx</span><span class="text-white/50 text-xs">4 листа <b class="ok ml-1">✓</b></span></li>
-                                    <li class="flex items-center justify-between gap-3 bg-white/[.03] rounded-xl px-3 py-2.5"><span>💬 История чатов поддержки</span><span class="text-white/50 text-xs">11 400 диалогов <b class="ok ml-1">✓</b></span></li>
-                                    <li class="flex items-center justify-between gap-3 bg-brand/10 border border-brand/25 rounded-xl px-3 py-2.5"><span>🔌 Заказы и подписки (API, только чтение)</span><span class="text-xs text-brand-light font-semibold">подключено</span></li>
-                                </ul>
-                                <div class="mt-4 flex items-center gap-3 text-xs text-white/40"><span class="ok">●</span> Тон: дружелюбно, на «вы», коротко · Языки: RU, EN + язык клиента</div>
-                            </div>
-                        </div>
-                    </div>
+<section class="sect" id="faq">
+  <div class="wrap faq-grid">
+    <h2>Questions we get asked</h2>
+    <div class="faq">
+      <details><summary>What if the agent gives a wrong answer?</summary><p>The agent answers only from your knowledge base and cites the rule it used. When the answer is missing or its confidence is low, it hands the conversation to a person instead of guessing. Your team can read every conversation and step in at any moment.</p></details>
+      <details><summary>We don’t have a knowledge base. Is that a problem?</summary><p>No. We build it from your website, documents, internal guides, spreadsheets and past support conversations. You review and approve it.</p></details>
+      <details><summary>Do we need a developer?</summary><p>No. We set up, connect and maintain everything. You provide access to your materials and one person who approves answers and escalation rules.</p></details>
+      <details><summary>Can it run in our existing bot or channel?</summary><p>Yes. The agent can work inside your current Telegram bot, or we create a new one under your brand and link it from your channel, website and emails.</p></details>
+      <details><summary>Does our team have to learn a new tool?</summary><p>No. Escalations arrive in an ordinary Telegram group for the shift. An operator taps “Take it” and replies to the customer from Telegram.</p></details>
+      <details><summary>Can the agent do things, not just answer?</summary><p>Yes, if you have an API or a spreadsheet with the data: check an order, move a booking or delivery, pause a plan. You choose which actions are allowed, and anything involving money or risk can stay with people.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on conversation volume, the number of escalation lines and the integrations you need. Email us and we will send a quote for your case.</p></details>
+    </div>
+  </div>
+</section>
 
-                    <!-- Step 2: escalation -->
-                    <div id="escalation-config">
-                        <div class="flex items-center gap-3 mb-4"><span class="w-9 h-9 rounded-full bg-brand text-white font-bold grid place-items-center">2</span><h3 class="font-heading text-xl font-bold">Описываем линии эскалации</h3></div>
-                        <p class="text-gray-500 mb-6">Кто отвечает за возвраты, кто за поломки, кто за юридические вопросы, как быть ночью. Агент передаёт диалог строго по этим правилам — и только когда это нужно.</p>
-                        <div class="win">
-                            <div class="win-bar"><span class="d bg-red-400/80"></span><span class="d bg-yellow-400/80"></span><span class="d bg-green-400/80"></span><span class="url">Линии эскалации · Крутим</span></div>
-                            <div class="p-5">
-                                <div class="grid grid-cols-3 gap-2 mb-5 text-center text-xs">
-                                    <div class="rounded-xl bg-brand/15 border border-brand/30 p-3"><p class="font-bold text-sm text-white">L1 · Агент</p><p class="text-white/50 mt-1">24/7, все вопросы</p></div>
-                                    <div class="rounded-xl bg-white/[.04] border border-white/10 p-3"><p class="font-bold text-sm text-white">L2 · Смена</p><p class="text-white/50 mt-1">09–23, группа в TG</p></div>
-                                    <div class="rounded-xl bg-white/[.04] border border-white/10 p-3"><p class="font-bold text-sm text-white">L3 · Эксперты</p><p class="text-white/50 mt-1">мастерская, юрист</p></div>
-                                </div>
-                                <table class="w-full text-[13px]">
-                                    <thead><tr class="text-white/35 text-xs text-left"><th class="font-medium pb-2">Если…</th><th class="font-medium pb-2">→ Кому</th><th class="font-medium pb-2 text-right">SLA</th></tr></thead>
-                                    <tbody class="divide-y divide-white/5">
-                                        <tr><td class="py-2 pr-2">Клиент просит живого человека</td><td class="py-2 text-white/70">L2</td><td class="py-2 text-right text-white/50">5 мин</td></tr>
-                                        <tr><td class="py-2 pr-2">Ответа нет в базе / агент не уверен</td><td class="py-2 text-white/70">L2</td><td class="py-2 text-right text-white/50">15 мин</td></tr>
-                                        <tr><td class="py-2 pr-2">Возврат больше 5 000 ₽</td><td class="py-2 text-white/70">L2 · старший</td><td class="py-2 text-right text-white/50">30 мин</td></tr>
-                                        <tr><td class="py-2 pr-2">ДТП, травма, угроза здоровью</td><td class="py-2"><span class="pill bg-red-500/20 text-red-300">L2 срочно + звонок</span></td><td class="py-2 text-right text-white/50">5 мин</td></tr>
-                                        <tr><td class="py-2 pr-2">Поломка не решилась диагностикой</td><td class="py-2 text-white/70">L3 · мастерская</td><td class="py-2 text-right text-white/50">2 ч</td></tr>
-                                        <tr><td class="py-2 pr-2">Претензия, суд, персональные данные</td><td class="py-2 text-white/70">L3 · юрист</td><td class="py-2 text-right text-white/50">1 день</td></tr>
-                                    </tbody>
-                                </table>
-                                <p class="mt-4 text-xs text-white/40 bg-white/[.03] rounded-xl px-3 py-2.5">🌙 Ночью L2 нет: агент собирает детали, создаёт тикет и честно говорит клиенту, когда ответит человек. Срочное — дежурному на телефон.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+</main>
 
-                <!-- Step 3 -->
-                <div class="mt-12 grid sm:grid-cols-3 gap-4">
-                    <div class="sm:col-span-1 flex items-start gap-3">
-                        <span class="w-9 h-9 rounded-full bg-brand text-white font-bold grid place-items-center flex-none">3</span>
-                        <div><h3 class="font-heading text-xl font-bold mb-1">Запускаем в Telegram</h3><p class="text-gray-500 text-sm">В вашем боте — или делаем нового под ваш бренд.</p></div>
-                    </div>
-                    <div class="rounded-2xl bg-gray-50 border border-gray-100 p-5"><p class="font-semibold mb-1">🤖 Бот для клиентов</p><p class="text-sm text-gray-500">Кнопка в канале, ссылка на сайте, QR на упаковке, в письмах и чеках.</p></div>
-                    <div class="rounded-2xl bg-gray-50 border border-gray-100 p-5"><p class="font-semibold mb-1">👥 Группа для команды</p><p class="text-sm text-gray-500">Эскалации приходят в Telegram-группу смены — без новой CRM и обучения.</p></div>
-                </div>
-            </div>
-        </section>
+<section class="cta" id="contact">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Send us 20 questions your customers really ask.</h2>
+      <p>We’ll build a demo agent on your materials and show you how it answers each one, and which ones it would hand to your team.</p>
+    </div>
+    <div>
+      <a class="btn btn-light" href="mailto:customer@webmorp.art?subject=Telegram%20support%20agent">Email customer@webmorp.art</a>
+      <p class="mail">A couple of lines is enough: what your company does, where questions come from and roughly how many arrive a day.</p>
+    </div>
+  </div>
+</section>
 
-        <!-- ================= DEMO SCENARIOS ================= -->
-        <section id="demo" class="py-20 sm:py-28 bg-surface-dark hero-gradient text-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-10">
-                    <p class="text-brand-light font-semibold text-sm uppercase tracking-wider mb-3">Демо</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Не FAQ-бот с кнопками. Агент, который разбирается</h2>
-                    <p class="text-white/55 text-lg">Понимает вопрос своими словами, смотрит данные клиента, задаёт уточняющие вопросы и делает то, что разрешено регламентом.</p>
-                </div>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2024–2026 <a href="/">webmorp.art</a>. Brisk is a fictional company used for this demo.</span>
+    <nav aria-label="Footer"><a href="/channel/">Channel to site</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+  </div>
+</footer>
 
-                <div role="tablist" class="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-white/5 border border-white/10 mb-10">
-                    <button role="tab" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold text-white/70 transition-colors" aria-selected="true" aria-controls="sc-1" id="t-1">📦 Где мой заказ</button>
-                    <button role="tab" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold text-white/70 transition-colors" aria-selected="false" aria-controls="sc-2" id="t-2">🔧 Диагностика</button>
-                    <button role="tab" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold text-white/70 transition-colors" aria-selected="false" aria-controls="sc-3" id="t-3">🌍 Другой язык</button>
-                </div>
-
-                <!-- Scenario 1 -->
-                <div class="tab-panel grid lg:grid-cols-[auto_1fr] gap-12 items-center" id="sc-1" role="tabpanel" aria-labelledby="t-1">
-                    <div class="flex justify-center">
-                        <div class="phone" data-chat>
-                            <div class="screen">
-                                <div class="sbar"><span>13:58</span><i>▮▮▮ 5G ▭</i></div>
-                                <div class="tg-head"><span class="tg-back">‹</span><div class="ava">К</div><div><div class="tg-name">Крутим · Поддержка</div><div class="tg-sub on">бот</div></div></div>
-                                <div class="tg-body">
-                                    <div class="m out q">где мой велик?? заказывал доставку на сегодня, уже 2 часа жду<span class="t">13:58</span></div>
-                                    <div class="m in q">Понимаю, ждать неприятно 🙏 Проверил:
-                                        <div class="card">
-                                            <div class="row"><span class="k">Заказ</span><span>№ 51 870</span></div>
-                                            <div class="row"><span class="k">Статус</span><span class="text-yellow-300">🛵 у курьера</span></div>
-                                            <div class="row"><span class="k">Курьер</span><span>Алексей</span></div>
-                                            <div class="row"><span class="k">Будет</span><span><b>14:20 – 14:40</b></span></div>
-                                        </div>
-                                        Курьер в пробке на мосту. За ожидание — бесплатная доставка следующего заказа, уже на вашем аккаунте 🎁<span class="t">13:58</span></div>
-                                    <div class="kb c2 q" data-typing="0"><span>📞 Курьеру</span><span class="hit">🕒 Перенести</span></div>
-                                    <div class="m out q" data-wait="500">🕒 Перенести<span class="t">13:59</span></div>
-                                    <div class="m in q">Свободные окна на сегодня:</div>
-                                    <div class="kb c3 q" data-typing="0"><span>16–17</span><span class="hit">18–19</span><span>Завтра</span></div>
-                                    <div class="m out q" data-wait="500">18–19<span class="t">13:59</span></div>
-                                    <div class="m in q">Перенёс на <b>18:00–19:00</b> ✅ Курьер уже в курсе, напишу, когда он выедет.<span class="t">13:59</span></div>
-                                    <div class="typing"><span></span><span></span><span></span></div>
-                                </div>
-                                <div class="tg-input"><span>📎</span><span class="f">Сообщение</span><span>🎤</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-2xl font-bold mb-2">Смотрит реальные данные, а не отвечает «уточните номер заказа»</h3>
-                        <p class="text-white/55 mb-8">Агент узнаёт клиента по Telegram-аккаунту, видит его заказ и сам переносит доставку — потому что регламент это разрешает.</p>
-                        <p class="text-xs uppercase tracking-wider text-white/35 font-semibold mb-4">Что произошло за 3 секунды</p>
-                        <ol class="space-y-3">
-                            <li class="glass rounded-xl p-4 flex gap-4"><span class="text-brand-light font-bold">01</span><div><p class="font-semibold">Понял суть и эмоцию</p><p class="text-sm text-white/50">«Где заказ» + клиент раздражён → сначала эмпатия, потом факты.</p></div></li>
-                            <li class="glass rounded-xl p-4 flex gap-4"><span class="text-brand-light font-bold">02</span><div><p class="font-semibold">Проверил заказ через API</p><p class="text-sm text-white/50">Статус, курьер, новое окно доставки — без вопросов клиенту.</p></div></li>
-                            <li class="glass rounded-xl p-4 flex gap-4"><span class="text-brand-light font-bold">03</span><div><p class="font-semibold">Применил правило компенсации</p><p class="text-sm text-white/50">Опоздание больше часа → бесплатная доставка (регламент, п. 3.4).</p></div></li>
-                            <li class="glass rounded-xl p-4 flex gap-4"><span class="text-brand-light font-bold">04</span><div><p class="font-semibold">Выполнил действие</p><p class="text-sm text-white/50">Перенёс доставку и предупредил курьера. Человек не понадобился.</p></div></li>
-                        </ol>
-                    </div>
-                </div>
-
-                <!-- Scenario 2 -->
-                <div class="tab-panel grid lg:grid-cols-[auto_1fr] gap-12 items-center" id="sc-2" role="tabpanel" aria-labelledby="t-2" hidden>
-                    <div class="flex justify-center">
-                        <div class="phone" data-chat>
-                            <div class="screen">
-                                <div class="sbar"><span>08:04</span><i>▮▮▮ 5G ▭</i></div>
-                                <div class="tg-head"><span class="tg-back">‹</span><div class="ava">К</div><div><div class="tg-name">Крутим · Поддержка</div><div class="tg-sub on">бот</div></div></div>
-                                <div class="tg-body">
-                                    <div class="m out q">Мотор не включается, а мне на работу ехать 😩<span class="t">08:04</span></div>
-                                    <div class="m in q">Сейчас разберёмся. Какой индикатор на батарее?<span class="t">08:04</span></div>
-                                    <div class="kb c3 q" data-typing="0"><span class="hit">🔴 Мигает</span><span>⚫ Не горит</span><span>🟢 Зелёный</span></div>
-                                    <div class="m out q" data-wait="500">🔴 Мигает красным<span class="t">08:05</span></div>
-                                    <div class="m in q">Это защита от холода: ночью было −6 °C.<br><br>1. Снимите батарею (ключ влево)<br>2. Подержите в тепле 30–40 минут<br>3. Поставьте и зажмите кнопку на 3 с<span class="src">📄 Инструкция К-2, раздел «Индикация»</span><span class="t">08:05</span></div>
-                                    <div class="kb c2 q" data-typing="0"><span class="hit">👍 Заработало</span><span>👎 Не помогло</span></div>
-                                    <div class="m out q" data-wait="700">👍 Заработало<span class="t">08:47</span></div>
-                                    <div class="m in q">Отлично! Зимой батарею лучше забирать на ночь домой 🚲<span class="t">08:47</span></div>
-                                    <div class="typing"><span></span><span></span><span></span></div>
-                                </div>
-                                <div class="tg-input"><span>📎</span><span class="f">Сообщение</span><span>🎤</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-2xl font-bold mb-2">Ведёт по шагам, как опытный мастер</h3>
-                        <p class="text-white/55 mb-8">Агент задаёт уточняющие вопросы, сверяется с инструкциями и учитывает контекст — даже погоду. Если не помогло, мастерская получит заявку с уже пройденной диагностикой.</p>
-                        <div class="grid sm:grid-cols-2 gap-3">
-                            <div class="glass rounded-xl p-5"><p class="text-2xl mb-2">🧭</p><p class="font-semibold mb-1">Дерево диагностики</p><p class="text-sm text-white/50">Ваши инструкции превращаются в живой диалог, а не в ссылку на PDF.</p></div>
-                            <div class="glass rounded-xl p-5"><p class="text-2xl mb-2">📸</p><p class="font-semibold mb-1">Фото и голосовые</p><p class="text-sm text-white/50">Клиент может прислать фото поломки или надиктовать проблему голосом.</p></div>
-                            <div class="glass rounded-xl p-5"><p class="text-2xl mb-2">🔁</p><p class="font-semibold mb-1">Не помогло → L3</p><p class="text-sm text-white/50">Заявка в мастерскую со всеми шагами — никто не начинает с нуля.</p></div>
-                            <div class="glass rounded-xl p-5"><p class="text-2xl mb-2">⏱</p><p class="font-semibold mb-1">Само проверит позже</p><p class="text-sm text-white/50">Через 40 минут бот уточнит, заработало ли — без вашей смены.</p></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Scenario 3 -->
-                <div class="tab-panel grid lg:grid-cols-[auto_1fr] gap-12 items-center" id="sc-3" role="tabpanel" aria-labelledby="t-3" hidden>
-                    <div class="flex justify-center">
-                        <div class="phone" data-chat>
-                            <div class="screen">
-                                <div class="sbar"><span>11:20</span><i>▮▮▮ 5G ▭</i></div>
-                                <div class="tg-head"><span class="tg-back">‹</span><div class="ava">К</div><div><div class="tg-name">Krutim · Support</div><div class="tg-sub on">bot</div></div></div>
-                                <div class="tg-body">
-                                    <div class="m out q">Hi! I'm here for 4 days as a tourist. Can I rent an e-bike without a monthly subscription?<span class="t">11:20</span></div>
-                                    <div class="m in q">Welcome! 👋 Yes — short-term rental is 1 to 14 days, no subscription needed. Bring your passport and a card for a refundable deposit.<br><br>Pick-up points near the centre:<span class="src">📄 Short-term rental rules, §1–2</span><span class="t">11:20</span></div>
-                                    <div class="kb q" data-typing="0"><span class="hit">📍 Rubinshteina St, 12</span><span>📍 Ligovsky Ave, 30</span></div>
-                                    <div class="m out q" data-wait="500">Rubinshteina works. Is a helmet included?<span class="t">11:21</span></div>
-                                    <div class="m in q">Yes, a helmet and a lock are included for free 🔒 I've reserved a bike for you at Rubinshteina, 12 until 13:00 today. Just show this chat at the desk.<span class="t">11:21</span></div>
-                                    <div class="m out q">Perfect, thank you!<span class="t">11:21</span></div>
-                                    <div class="typing"><span></span><span></span><span></span></div>
-                                </div>
-                                <div class="tg-input"><span>📎</span><span class="f">Message</span><span>🎤</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-2xl font-bold mb-2">Отвечает на языке клиента — без отдельной базы на каждый язык</h3>
-                        <p class="text-white/55 mb-8">База знаний у вас на русском, а клиент пишет по-английски, по-испански или по-португальски. Агент отвечает на его языке по тем же правилам. Операторы при эскалации получают резюме на русском.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="glass rounded-full px-4 py-2 text-sm">🇷🇺 Русский</span><span class="glass rounded-full px-4 py-2 text-sm">🇬🇧 English</span><span class="glass rounded-full px-4 py-2 text-sm">🇪🇸 Español</span><span class="glass rounded-full px-4 py-2 text-sm">🇵🇹 Português</span><span class="glass rounded-full px-4 py-2 text-sm">🇺🇦 Українська</span><span class="glass rounded-full px-4 py-2 text-sm">🇰🇿 Қазақша</span><span class="glass rounded-full px-4 py-2 text-sm">🇹🇷 Türkçe</span><span class="glass rounded-full px-4 py-2 text-sm text-white/50">и другие</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= ESCALATION ================= -->
-        <section id="escalation" class="py-20 sm:py-28 bg-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-3xl mb-14">
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Эскалация на человека</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Когда нужен человек — он подключается за минуты и уже всё знает</h2>
-                    <p class="text-gray-500 text-lg">Агент не пытается «отбиться» от клиента. Видит серьёзный случай — сразу зовёт нужного специалиста по вашей линии эскалации и передаёт ему готовое дело.</p>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-10 lg:gap-16 justify-items-center items-start">
-                    <!-- Client side -->
-                    <div class="w-full flex flex-col items-center">
-                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-5">Что видит клиент</p>
-                        <div class="phone sm" data-chat>
-                            <div class="screen">
-                                <div class="sbar"><span>19:42</span><i>▮▮▮ 5G ▭</i></div>
-                                <div class="tg-head"><span class="tg-back">‹</span><div class="ava">К</div><div><div class="tg-name">Крутим · Поддержка</div><div class="tg-sub on">бот + Марина</div></div></div>
-                                <div class="tg-body">
-                                    <div class="m out q">меня сбила машина на перекрёстке, велосипед всмятку. я в травмпункте. мне теперь платить за ремонт??<span class="t">19:42</span></div>
-                                    <div class="m in q">Анна, мне очень жаль. Главное сейчас — ваше здоровье, о велосипеде не переживайте.<br><br>Я уже подключаю старшего специалиста — она видит всю ситуацию, повторять ничего не нужно.<span class="t">19:42</span></div>
-                                    <div class="sys q" data-typing="0">Марина из Крутим подключилась к чату</div>
-                                    <div class="m in op q" data-wait="900"><span class="who g">Марина · Крутим</span>Анна, я с вами. Велосипед застрахован — платить за ремонт не нужно. Списания по подписке я приостановила.<br><br>Когда будет возможность, пришлите фото справки из травмпункта. Остальное оформлю сама 🤍<span class="t">19:44</span></div>
-                                    <div class="m out q">спасибо огромное 😭<span class="t">19:45</span></div>
-                                    <div class="typing"><span></span><span></span><span></span></div>
-                                </div>
-                                <div class="tg-input"><span>📎</span><span class="f">Сообщение</span><span>🎤</span></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Operator side -->
-                    <div class="w-full flex flex-col items-center">
-                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-5">Что видит ваша команда</p>
-                        <div class="phone sm" data-chat>
-                            <div class="screen">
-                                <div class="sbar"><span>19:42</span><i>▮▮▮ 5G ▭</i></div>
-                                <div class="tg-head"><span class="tg-back">‹</span><div class="ava team">L2</div><div><div class="tg-name">Крутим · Смена L2</div><div class="tg-sub">5 участников</div></div></div>
-                                <div class="tg-body">
-                                    <div class="m in q" style="max-width:96%"><span class="who">Агент поддержки</span><span class="pill bg-red-500/25 text-red-300 mb-1">🔴 СРОЧНО · ДТП с травмой</span>
-                                        <div class="card">
-                                            <div class="row"><span class="k">Клиент</span><span>Анна К. · @anna_k</span></div>
-                                            <div class="row"><span class="k">Подписка</span><span>«Город», 7 мес.</span></div>
-                                            <div class="row"><span class="k">Полис</span><span class="ok">активен</span></div>
-                                        </div>
-                                        <div class="mt-2 text-[12.3px] leading-snug"><b>Суть:</b> сбила машина, клиентка в травмпункте, велосипед разбит. Спрашивает, платить ли за ремонт. Стресс.<br><b>Регламент:</b> п. 7.1 — ремонт за счёт страховки, ответить за 5 мин.<br><b>Сделано:</b> поддержал, позвал специалиста.</div>
-                                        <span class="t">19:42</span>
-                                    </div>
-                                    <div class="kb c2 q" data-typing="0" style="width:96%"><span class="hit">✋ Беру</span><span>→ L3 юрист</span></div>
-                                    <div class="sys q" data-typing="0" data-wait="900">Марина взяла в работу · 1 мин 40 с</div>
-                                    <div class="m out q"><span class="who g">Марина</span>Беру, пишу ей. Агент, подготовь заявление на страховую 🙏<span class="t">19:44</span></div>
-                                    <div class="m in q"><span class="who">Агент поддержки</span>Готово 📎 <u>zayavlenie_51870.pdf</u> — данные клиента и время уже внесены<span class="t">19:44</span></div>
-                                    <div class="typing"><span></span><span></span><span></span></div>
-                                </div>
-                                <div class="tg-input"><span>📎</span><span class="f">Сообщение</span><span>🎤</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="rounded-2xl bg-gray-50 border border-gray-100 p-5"><p class="font-semibold mb-1">📋 Готовое резюме</p><p class="text-sm text-gray-500">Кто клиент, что случилось, что уже сделано и что говорит регламент.</p></div>
-                    <div class="rounded-2xl bg-gray-50 border border-gray-100 p-5"><p class="font-semibold mb-1">🎯 Нужному человеку</p><p class="text-sm text-gray-500">По теме, приоритету и времени суток — по вашим линиям эскалации.</p></div>
-                    <div class="rounded-2xl bg-gray-50 border border-gray-100 p-5"><p class="font-semibold mb-1">🤝 Агент — помощник</p><p class="text-sm text-gray-500">Оператор просит агента найти правило, проверить данные или составить документ.</p></div>
-                    <div class="rounded-2xl bg-gray-50 border border-gray-100 p-5"><p class="font-semibold mb-1">⏰ SLA под контролем</p><p class="text-sm text-gray-500">Никто не взял за 5 минут — агент напомнит и поднимет на следующую линию.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= ANALYTICS ================= -->
-        <section class="py-20 sm:py-28 bg-gray-50">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 items-center">
-                <div>
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Отчёты</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Вы видите, о чём спрашивают клиенты — и чего не хватает в базе</h2>
-                    <p class="text-gray-500 text-lg mb-6">Каждую неделю — отчёт в Telegram: сколько вопросов решил агент, сколько ушло людям, какие темы растут и на какие вопросы в базе пока нет ответа.</p>
-                    <ul class="space-y-3 text-gray-600">
-                        <li class="flex gap-3"><span class="text-brand">●</span> Пробелы в базе находятся сами — вы дописываете ответ один раз</li>
-                        <li class="flex gap-3"><span class="text-brand">●</span> Рост жалоб на одну тему виден в первый же день</li>
-                        <li class="flex gap-3"><span class="text-brand">●</span> Доля решённых агентом вопросов растёт вместе с базой</li>
-                    </ul>
-                </div>
-                <div class="win">
-                    <div class="win-bar"><span class="d bg-red-400/80"></span><span class="d bg-yellow-400/80"></span><span class="d bg-green-400/80"></span><span class="url">Отчёт поддержки · Крутим · 25 нояб. – 1 дек.</span></div>
-                    <div class="p-5 sm:p-6">
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                            <div class="rounded-xl bg-white/[.04] p-3"><p class="text-[11px] text-white/45">Решено агентом</p><p class="font-heading text-2xl font-bold">78%</p></div>
-                            <div class="rounded-xl bg-white/[.04] p-3"><p class="text-[11px] text-white/45">Первый ответ</p><p class="font-heading text-2xl font-bold">6 с</p></div>
-                            <div class="rounded-xl bg-white/[.04] p-3"><p class="text-[11px] text-white/45">Передано людям</p><p class="font-heading text-2xl font-bold">22%</p></div>
-                            <div class="rounded-xl bg-white/[.04] p-3"><p class="text-[11px] text-white/45">Оценка клиентов</p><p class="font-heading text-2xl font-bold">4,8 ★</p></div>
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-6">
-                            <div>
-                                <div class="flex justify-between items-center mb-3"><p class="text-sm font-semibold">Обращения по дням</p><p class="text-[11px] text-white/40"><span class="inline-block w-2 h-2 rounded-sm bg-brand mr-1"></span>агент <span class="inline-block w-2 h-2 rounded-sm bg-pink-400 ml-2 mr-1"></span>люди</p></div>
-                                <div class="col-chart">
-                                    <div class="c"><i style="height:18px;background:#f472b6"></i><i style="height:62px;background:#0066FF"></i></div>
-                                    <div class="c"><i style="height:22px;background:#f472b6"></i><i style="height:78px;background:#0066FF"></i></div>
-                                    <div class="c"><i style="height:20px;background:#f472b6"></i><i style="height:70px;background:#0066FF"></i></div>
-                                    <div class="c"><i style="height:26px;background:#f472b6"></i><i style="height:92px;background:#0066FF"></i></div>
-                                    <div class="c"><i style="height:24px;background:#f472b6"></i><i style="height:84px;background:#0066FF"></i></div>
-                                    <div class="c"><i style="height:30px;background:#f472b6"></i><i style="height:112px;background:#0066FF"></i></div>
-                                    <div class="c"><i style="height:28px;background:#f472b6"></i><i style="height:104px;background:#0066FF"></i></div>
-                                </div>
-                                <div class="flex justify-between text-[11px] text-white/35 mt-2 px-1"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
-                                <p class="text-[11px] text-white/40 mt-2">Выходные — пик, а смена не работает. Агент закрыл их сам.</p>
-                            </div>
-                            <div>
-                                <p class="text-sm font-semibold mb-3">Топ тем</p>
-                                <div class="space-y-2.5 text-[12.5px]">
-                                    <div><div class="flex justify-between mb-1"><span>Пауза и отмена подписки</span><span class="text-white/45">21%</span></div><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div></div>
-                                    <div><div class="flex justify-between mb-1"><span>Статус доставки</span><span class="text-white/45">17%</span></div><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div></div>
-                                    <div><div class="flex justify-between mb-1"><span>Зарядка и батарея</span><span class="text-white/45">14%</span></div><div class="bar-track"><div class="bar-fill" style="width:56%"></div></div></div>
-                                    <div><div class="flex justify-between mb-1"><span>Оплата и чеки</span><span class="text-white/45">11%</span></div><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div></div>
-                                    <div><div class="flex justify-between mb-1"><span>Поломки и ремонт</span><span class="text-white/45">9%</span></div><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-6 rounded-xl border border-yellow-400/25 bg-yellow-400/[.06] p-4">
-                            <p class="text-sm font-semibold text-yellow-200 mb-3">⚠️ Нет ответа в базе — 3 вопроса</p>
-                            <ul class="space-y-2 text-[12.5px]">
-                                <li class="flex items-center justify-between gap-3"><span>«Можно ли поставить детское кресло?» <span class="text-white/40">· 23 раза</span></span><span class="text-brand-light font-semibold whitespace-nowrap">+ Ответ</span></li>
-                                <li class="flex items-center justify-between gap-3"><span>«Есть ли доставка в пригород?» <span class="text-white/40">· 11 раз</span></span><span class="text-brand-light font-semibold whitespace-nowrap">+ Ответ</span></li>
-                                <li class="flex items-center justify-between gap-3"><span>«Как переоформить подписку на друга?» <span class="text-white/40">· 8 раз</span></span><span class="text-brand-light font-semibold whitespace-nowrap">+ Ответ</span></li>
-                            </ul>
-                        </div>
-                        <p class="mt-4 text-[11px] text-white/30">Демо-данные для иллюстрации.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= COMPARISON ================= -->
-        <section id="compare" class="py-20 sm:py-28 bg-white">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Сравнение</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight">Чем это лучше обычной поддержки</h2>
-                </div>
-                <div class="overflow-x-auto rounded-3xl border border-gray-200">
-                    <table class="w-full min-w-[640px] text-left text-[15px]">
-                        <thead>
-                            <tr class="bg-gray-50 text-sm">
-                                <th class="p-5 font-semibold text-gray-400 w-[28%]"></th>
-                                <th class="p-5 font-semibold text-gray-500 w-[32%]">Обычная поддержка</th>
-                                <th class="p-5 font-semibold text-white bg-surface-dark w-[40%]">AI-агент + ваша команда</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            <tr><td class="p-5 font-semibold">Первый ответ</td><td class="p-5 text-gray-500">часы или дни</td><td class="p-5 bg-brand/[.04] font-medium">секунды, в любое время</td></tr>
-                            <tr><td class="p-5 font-semibold">Ночью и в выходные</td><td class="p-5 text-gray-500">автоответ «мы вам перезвоним»</td><td class="p-5 bg-brand/[.04] font-medium">решает вопрос; срочное — дежурному</td></tr>
-                            <tr><td class="p-5 font-semibold">Пиковая нагрузка</td><td class="p-5 text-gray-500">очередь растёт, клиенты злятся</td><td class="p-5 bg-brand/[.04] font-medium">очереди нет — сотня диалогов одновременно</td></tr>
-                            <tr><td class="p-5 font-semibold">Типовые вопросы</td><td class="p-5 text-gray-500">съедают большую часть дня операторов</td><td class="p-5 bg-brand/[.04] font-medium">закрывает агент, люди их почти не видят</td></tr>
-                            <tr><td class="p-5 font-semibold">Сложные случаи</td><td class="p-5 text-gray-500">тонут в общей очереди</td><td class="p-5 bg-brand/[.04] font-medium">сразу нужному человеку, с резюме и приоритетом</td></tr>
-                            <tr><td class="p-5 font-semibold">Клиенту повторять</td><td class="p-5 text-gray-500">номер заказа, суть, ещё раз суть</td><td class="p-5 bg-brand/[.04] font-medium">ничего — история и данные уже у оператора</td></tr>
-                            <tr><td class="p-5 font-semibold">Качество ответа</td><td class="p-5 text-gray-500">зависит от смены и настроения</td><td class="p-5 bg-brand/[.04] font-medium">одинаково точно, по правилам, со ссылкой на источник</td></tr>
-                            <tr><td class="p-5 font-semibold">Новый сотрудник</td><td class="p-5 text-gray-500">недели обучения</td><td class="p-5 bg-brand/[.04] font-medium">агент подсказывает ему правила прямо в чате</td></tr>
-                            <tr><td class="p-5 font-semibold">Где живёт поддержка</td><td class="p-5 text-gray-500">почта, форма на сайте, отдельный тикет-кабинет</td><td class="p-5 bg-brand/[.04] font-medium">Telegram — у клиента и у команды</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= WIN-WIN ================= -->
-        <section class="py-20 sm:py-28 bg-surface-dark hero-gradient text-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-14">
-                    <p class="text-brand-light font-semibold text-sm uppercase tracking-wider mb-3">Win-win-win</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Выигрывают все три стороны</h2>
-                    <p class="text-white/55 text-lg">Агент не заменяет вашу поддержку — он забирает рутину, чтобы люди занимались тем, где они действительно нужны.</p>
-                </div>
-                <div class="grid md:grid-cols-3 gap-5">
-                    <div class="glass rounded-3xl p-7">
-                        <p class="text-4xl mb-4">🙋</p>
-                        <h3 class="font-heading text-xl font-bold mb-4">Клиенту</h3>
-                        <ul class="space-y-3 text-white/65 text-[15px]">
-                            <li>✓ Ответ сразу, даже в 3 часа ночи</li>
-                            <li>✓ В Telegram — без форм, писем и «ваш звонок очень важен»</li>
-                            <li>✓ Вопрос решается, а не «передаётся специалисту»</li>
-                            <li>✓ Если нужен человек — он приходит и уже всё знает</li>
-                        </ul>
-                    </div>
-                    <div class="glass rounded-3xl p-7">
-                        <p class="text-4xl mb-4">🧑‍💻</p>
-                        <h3 class="font-heading text-xl font-bold mb-4">Команде поддержки</h3>
-                        <ul class="space-y-3 text-white/65 text-[15px]">
-                            <li>✓ Нет сотни одинаковых вопросов в день</li>
-                            <li>✓ Только интересные и важные случаи — с готовым резюме</li>
-                            <li>✓ Нет ночных смен ради «как поставить паузу»</li>
-                            <li>✓ Агент-ассистент: найдёт правило и подготовит документ</li>
-                        </ul>
-                    </div>
-                    <div class="glass rounded-3xl p-7 border-brand/30">
-                        <p class="text-4xl mb-4">📈</p>
-                        <h3 class="font-heading text-xl font-bold mb-4">Бизнесу</h3>
-                        <ul class="space-y-3 text-white/65 text-[15px]">
-                            <li>✓ Поддержка 24/7 без найма ночной смены</li>
-                            <li>✓ Рост клиентов без пропорционального роста штата</li>
-                            <li>✓ Меньше отказов и отписок из-за долгого ответа</li>
-                            <li>✓ Видно, что болит у клиентов и где дыры в продукте</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= CONTROL & SAFETY ================= -->
-        <section class="py-20 sm:py-28 bg-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Контроль</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Агент не фантазирует. Не знает — зовёт человека</h2>
-                    <p class="text-gray-500 text-lg">Главный страх с AI в поддержке — что он пообещает лишнее. Поэтому мы строим агента вокруг ваших правил, а не вокруг «общих знаний».</p>
-                </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="rounded-2xl border border-gray-200 p-6"><p class="text-2xl mb-3">📚</p><h3 class="font-semibold text-lg mb-2">Только по вашей базе</h3><p class="text-gray-500 text-[15px]">Отвечает на основе ваших материалов и показывает источник. Чего нет в базе — того не придумывает.</p></div>
-                    <div class="rounded-2xl border border-gray-200 p-6"><p class="text-2xl mb-3">🚦</p><h3 class="font-semibold text-lg mb-2">Не уверен — эскалирует</h3><p class="text-gray-500 text-[15px]">Низкая уверенность, деньги, здоровье, жалоба, просьба позвать человека — диалог уходит людям.</p></div>
-                    <div class="rounded-2xl border border-gray-200 p-6"><p class="text-2xl mb-3">🔐</p><h3 class="font-semibold text-lg mb-2">Действия — только разрешённые</h3><p class="text-gray-500 text-[15px]">Вы сами решаете, что агент может делать: перенести доставку — да, вернуть деньги — только человек.</p></div>
-                    <div class="rounded-2xl border border-gray-200 p-6"><p class="text-2xl mb-3">👀</p><h3 class="font-semibold text-lg mb-2">Все диалоги видны</h3><p class="text-gray-500 text-[15px]">Любой разговор можно открыть, оценить и вмешаться в него в реальном времени.</p></div>
-                    <div class="rounded-2xl border border-gray-200 p-6"><p class="text-2xl mb-3">🗣</p><h3 class="font-semibold text-lg mb-2">Ваш тон и бренд</h3><p class="text-gray-500 text-[15px]">На «вы» или на «ты», с эмодзи или строго — агент говорит голосом вашей компании.</p></div>
-                    <div class="rounded-2xl border border-gray-200 p-6"><p class="text-2xl mb-3">🔄</p><h3 class="font-semibold text-lg mb-2">База обновляется</h3><p class="text-gray-500 text-[15px]">Поменяли тариф или правило — агент отвечает по-новому в тот же день, без переобучения людей.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= LAUNCH ================= -->
-        <section class="py-20 sm:py-24 bg-gray-50">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-3">Запуск</p>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-4">Под ключ. От вас — материалы и одобрение</h2>
-                    <p class="text-gray-500 text-lg">Разработчик с вашей стороны не нужен. Перед запуском вы проверяете агента на своих реальных вопросах.</p>
-                </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="rounded-2xl bg-white border border-gray-200 p-6"><p class="font-heading text-4xl font-bold text-brand/25 mb-3">01</p><h3 class="font-semibold text-lg mb-2">Разбор</h3><p class="text-gray-500 text-sm">Созвон: какие вопросы приходят чаще всего, кто за что отвечает, что агенту можно делать самому.</p></div>
-                    <div class="rounded-2xl bg-white border border-gray-200 p-6"><p class="font-heading text-4xl font-bold text-brand/25 mb-3">02</p><h3 class="font-semibold text-lg mb-2">База и эскалация</h3><p class="text-gray-500 text-sm">Собираем знания из ваших источников, настраиваем линии, SLA и группу для команды.</p></div>
-                    <div class="rounded-2xl bg-white border border-gray-200 p-6"><p class="font-heading text-4xl font-bold text-brand/25 mb-3">03</p><h3 class="font-semibold text-lg mb-2">Тест на ваших вопросах</h3><p class="text-gray-500 text-sm">Прогоняем агента по реальной истории обращений. Ваша команда правит ответы, пока не будет «как у нас».</p></div>
-                    <div class="rounded-2xl bg-white border border-gray-200 p-6"><p class="font-heading text-4xl font-bold text-brand/25 mb-3">04</p><h3 class="font-semibold text-lg mb-2">Запуск и сопровождение</h3><p class="text-gray-500 text-sm">Бот выходит к клиентам. Каждую неделю — отчёт, дополняем базу и улучшаем ответы.</p></div>
-                </div>
-                <div class="mt-10 rounded-2xl bg-white border border-gray-200 p-6 sm:p-8">
-                    <p class="font-semibold mb-4">Особенно хорошо подходит, если у вас:</p>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">🛒 Интернет-магазин и доставка</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">🔁 Подписочный сервис</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">📱 Приложение или SaaS</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">🎓 Онлайн-школа</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">🏨 Отель, аренда, туризм</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">🏥 Клиника, салон, сервис по записи</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">💳 Финтех и платёжные сервисы</span>
-                        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700">👥 Сообщество или клуб в Telegram</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= FAQ ================= -->
-        <section id="faq" class="py-20 sm:py-28 bg-white">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6">
-                <h2 class="font-heading text-3xl sm:text-4xl font-bold leading-tight mb-10 text-center">Частые вопросы</h2>
-                <div class="space-y-3">
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">Что будет, если бот ответит неправильно?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Агент отвечает только по вашей базе знаний и показывает, на какое правило опирается. Если ответа в базе нет или уверенность низкая, он не гадает, а передаёт диалог человеку. Все диалоги видны вашей команде, оператор может вмешаться в любой момент.</p></details>
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">У нас нет базы знаний. Это проблема?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Нет. Базу собираем сами: из сайта, документов, регламентов, таблиц и истории переписки поддержки. Вы проверяете и утверждаете.</p></details>
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">Нужен ли нам свой разработчик?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Нет. Настройку, подключение и сопровождение делаем мы. От вас — доступы к материалам и человек, который утвердит ответы и линии эскалации.</p></details>
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">Можно подключить к нашему существующему боту или каналу?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Да. Агент может работать в вашем текущем Telegram-боте, а можно сделать нового под ваш бренд и поставить кнопку в канал, на сайт и в письма.</p></details>
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">Нашей команде придётся осваивать новую систему?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Нет. Эскалации приходят в обычную Telegram-группу смены: оператор нажимает «Беру» и отвечает клиенту прямо из Telegram.</p></details>
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">Может ли агент что-то делать, а не только отвечать?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Да, если у вас есть API или таблица с данными: проверить статус заказа, перенести запись или доставку, поставить паузу. Список разрешённых действий определяете вы; всё, что связано с деньгами и рисками, можно оставить только людям.</p></details>
-                    <details class="group rounded-2xl border border-gray-200 p-5 open:bg-gray-50"><summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold">Сколько это стоит?<span class="faq-plus text-2xl text-gray-400 transition-transform">+</span></summary><p class="mt-3 text-gray-600">Стоимость зависит от объёма обращений, количества линий эскалации и интеграций. Напишите нам — пришлём расчёт под ваш случай.</p></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= CTA ================= -->
-        <section id="contact" class="py-20 sm:py-28 bg-surface-dark hero-gradient text-white">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-                <h2 class="font-heading text-3xl sm:text-5xl font-bold leading-tight mb-5">Покажите нам 20 типовых вопросов ваших клиентов</h2>
-                <p class="text-white/60 text-lg mb-10">Мы соберём демо-агента на ваших материалах и покажем, как он на них отвечает — и что передал бы людям.</p>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="mailto:customer@webmorp.art?subject=%D0%91%D0%BE%D1%82%20%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B8%20%D0%B2%20Telegram" class="bg-brand hover:bg-brand-light text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/30">Написать: customer@webmorp.art</a>
-                </div>
-                <p class="mt-6 text-sm text-white/35">В письме достаточно пары строк: чем занимается компания, откуда приходят вопросы и сколько их примерно в день.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-surface-dark border-t border-white/5 py-8 text-center text-sm text-white/30">
-        <p>&copy; 2024–2026 <a href="/" class="text-white/50 hover:text-white">webmorp.art</a> · <a href="/channel/ru" class="text-white/50 hover:text-white">Сайт из Telegram</a> · <a href="/privacy.html" class="text-white/50 hover:text-white">Privacy</a> · <a href="/terms.html" class="text-white/50 hover:text-white">Terms</a></p>
-        <p class="mt-2 text-white/20 text-xs">«Крутим» — вымышленная компания для демонстрации. Совпадения с реальными брендами случайны.</p>
-    </footer>
-
-    <script>
-    (function () {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-
-      function Player(phone) {
-        this.phone = phone;
-        this.items = Array.prototype.slice.call(phone.querySelectorAll('.tg-body > .q'));
-        this.typing = phone.querySelector('.typing');
-        this.loop = phone.hasAttribute('data-loop');
-        this.run = 0;
+<script>
+(function () {
+  var phone = document.querySelector('.play');
+  if (!phone) return;
+  var items = [].slice.call(phone.querySelectorAll('.chat > .q'));
+  var typing = phone.querySelector('.typing');
+  function showAll() { items.forEach(function (el) { el.classList.add('show'); }); }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { showAll(); return; }
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var run = 0;
+  async function play() {
+    var id = ++run;
+    items.forEach(function (el) { el.classList.remove('show'); });
+    await wait(600);
+    for (var i = 0; i < items.length; i++) {
+      if (id !== run) return;
+      var el = items[i];
+      if (el.classList.contains('in') && el.dataset.typing !== '0') {
+        typing.classList.add('on');
+        await wait(Math.min(1500, 600 + el.textContent.length * 4));
+        typing.classList.remove('on');
       }
-      Player.prototype.reset = function () {
-        this.items.forEach(function (el) { el.classList.remove('show'); });
-        if (this.typing) this.typing.classList.remove('on');
-      };
-      Player.prototype.showAll = function () {
-        this.items.forEach(function (el) { el.classList.add('show'); });
-      };
-      Player.prototype.play = async function () {
-        var id = ++this.run, self = this;
-        if (reduce) { this.showAll(); return; }
-        this.reset();
-        await sleep(500);
-        for (var i = 0; i < this.items.length; i++) {
-          if (id !== self.run) return;
-          var el = self.items[i];
-          var isBot = el.classList.contains('in') && el.dataset.typing !== '0';
-          if (isBot && self.typing) {
-            self.typing.classList.add('on');
-            await sleep(Math.min(1500, 600 + el.textContent.length * 4));
-            if (id !== self.run) return;
-            self.typing.classList.remove('on');
-          }
-          el.classList.add('show');
-          await sleep(parseInt(el.dataset.wait || (el.classList.contains('out') ? 1100 : 1300), 10));
-        }
-        if (self.loop && id === self.run) {
-          await sleep(4500);
-          if (id === self.run) self.play();
-        }
-      };
-
-      var players = new Map();
-      document.querySelectorAll('[data-chat]').forEach(function (p) { players.set(p, new Player(p)); });
-
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var pl = players.get(e.target);
-          if (e.isIntersecting && !pl.started) { pl.started = true; pl.play(); }
-        });
-      }, { threshold: 0.35 });
-      players.forEach(function (_, el) { io.observe(el); });
-
-      // Tabs
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (t) {
-            var on = t === tab;
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-            var panel = document.getElementById(t.getAttribute('aria-controls'));
-            panel.hidden = !on;
-            var ph = panel.querySelector('[data-chat]');
-            if (ph) {
-              var pl = players.get(ph);
-              if (on) { pl.started = true; pl.play(); } else { pl.run++; }
-            }
-          });
-        });
-      });
-    })();
-    </script>
+      el.classList.add('show');
+      await wait(parseInt(el.dataset.wait || (el.classList.contains('out') ? 1100 : 1400), 10));
+    }
+    await wait(6000);
+    if (id === run) play();
+  }
+  var io = new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { io.disconnect(); play(); }
+  }, { threshold: 0.3 });
+  io.observe(phone);
+})();
+</script>
 </body>
 </html>
