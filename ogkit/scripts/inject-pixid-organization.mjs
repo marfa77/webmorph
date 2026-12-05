@@ -18,6 +18,7 @@ const HTML_GLOBS = [
   'small-business/index.html',
   'restaurant/index.html',
   'startup/index.html',
+  'support-bot/index.html',
   'channel/index.html',
   'channel/ru/index.html',
   'channel/guides/*.html',

@@ -47,7 +47,7 @@ copyFile(path.join(root, 'yandex_d641785ff7934adc.html'), path.join(publicDir, '
 
 // $100 website service at site root (OGKit lives under /ogkit via NEXT_PUBLIC_BASE_PATH)
 copyFile(path.join(root, 'index.html'), path.join(publicDir, 'index.html'))
-for (const niche of ['freelancer', 'small-business', 'restaurant', 'startup', 'channel']) {
+for (const niche of ['freelancer', 'small-business', 'restaurant', 'startup', 'channel', 'support-bot']) {
   copyDir(path.join(root, niche), path.join(publicDir, niche))
 }
 copyDir(path.join(root, 'previews'), path.join(publicDir, 'previews'))
@@ -77,6 +77,7 @@ const websiteRoutes = [
   { loc: `${siteHost}/small-business`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/restaurant`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/startup`, priority: '0.9', changefreq: 'monthly' },
+  { loc: `${siteHost}/support-bot`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/privacy.html`, priority: '0.3', changefreq: 'yearly' },
   { loc: `${siteHost}/terms.html`, priority: '0.3', changefreq: 'yearly' },
   { loc: `${siteHost}/llms.txt`, priority: '0.5', changefreq: 'monthly' },
