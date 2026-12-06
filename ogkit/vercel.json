@@ -86,6 +86,8 @@
     { "source": "/startup/", "destination": "/ogkit/startup/index.html" },
     { "source": "/support-bot", "destination": "/ogkit/support-bot/index.html" },
     { "source": "/support-bot/", "destination": "/ogkit/support-bot/index.html" },
+    { "source": "/support-bot/ru", "destination": "/ogkit/support-bot/ru/index.html" },
+    { "source": "/support-bot/ru/", "destination": "/ogkit/support-bot/ru/index.html" },
     { "source": "/channel", "destination": "/ogkit/channel/index.html" },
     { "source": "/channel/", "destination": "/ogkit/channel/index.html" },
     { "source": "/channel/ru", "destination": "/ogkit/channel/ru/index.html" },

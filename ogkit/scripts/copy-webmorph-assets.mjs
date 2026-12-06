@@ -78,6 +78,7 @@ const websiteRoutes = [
   { loc: `${siteHost}/restaurant`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/startup`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/support-bot`, priority: '0.9', changefreq: 'monthly' },
+  { loc: `${siteHost}/support-bot/ru`, priority: '0.85', changefreq: 'monthly' },
   { loc: `${siteHost}/privacy.html`, priority: '0.3', changefreq: 'yearly' },
   { loc: `${siteHost}/terms.html`, priority: '0.3', changefreq: 'yearly' },
   { loc: `${siteHost}/llms.txt`, priority: '0.5', changefreq: 'monthly' },

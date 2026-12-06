@@ -19,6 +19,7 @@ const HTML_GLOBS = [
   'restaurant/index.html',
   'startup/index.html',
   'support-bot/index.html',
+  'support-bot/ru/index.html',
   'channel/index.html',
   'channel/ru/index.html',
   'channel/guides/*.html',
