@@ -13,8 +13,8 @@
   gtag('config', 'G-8ZM300K54M');
 </script>
 
-<title>Class shelves: an alumni network that spreads by cards | webmorp.art</title>
-<meta name="description" content="Every graduating class gets a shelf. Every graduate gets one card on it: a product, a link, a short story or a latest win, with replies underneath. Cards are shared as one link that opens without sign-up. For universities, business schools, schools and companies.">
+<title>Class shelves and announcements: an alumni network that spreads by cards | webmorp.art</title>
+<meta name="description" content="Every graduating class gets a shelf. Every graduate gets one card on it: a product, a link, a short story or a latest win, with replies underneath, plus announcements to the class or all alumni. Cards are shared as one link that opens without sign-up. For universities, business schools, schools and companies.">
 <meta name="author" content="webmorp.art by PixID Studio">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://www.webmorp.art/alumni-network">
@@ -42,7 +42,7 @@
   "url": "https://www.webmorp.art/alumni-network",
   "serviceType": "Alumni community platform for universities, business schools, schools and companies",
   "areaServed": "Worldwide",
-  "description": "A branded alumni network built around class shelves. Each graduate keeps one card with a current product, link, story or win, with replies underneath. Card links open without sign-up; posting a card uses LinkedIn sign-in.",
+  "description": "A branded alumni network built around class shelves. Each graduate keeps one card with a current product, link, story or win, with replies underneath. Members post dated announcements (job search, hiring, reunions, meetups) to their class channel or the all-alumni channel. Card links open without sign-up; posting a card uses LinkedIn sign-in.",
   "provider": {"@id": "https://www.pixid.studio/#org"},
   "brand": {"@type": "Brand", "name": "webmorp.art"}
 }
@@ -52,7 +52,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Is this another chat app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Small talk stays in WhatsApp or wherever your class already talks. The shelf keeps what would otherwise sink in the chat: each person’s current card and the replies under it."}},
+    {"@type": "Question", "name": "Is this another chat app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Small talk stays in WhatsApp or wherever your class already talks. Here live the things that sink in a chat: each person’s current card, and announcements with a date that people can join with one tap."}},
+    {"@type": "Question", "name": "Who can post announcements, and where?", "acceptedAnswer": {"@type": "Answer", "text": "Any confirmed member. Each announcement has a type (looking for work, hiring, reunion, meetup, help), goes to the class channel, the all-alumni channel or both, and moves to the archive when its date has passed."}},
     {"@type": "Question", "name": "Do people need an account to see a card?", "acceptedAnswer": {"@type": "Answer", "text": "No. A card link opens straight away, with the rest of the class shelf around it. An account is needed only to post your own card or reply."}},
     {"@type": "Question", "name": "What does LinkedIn sign-in take from my profile?", "acceptedAnswer": {"@type": "Answer", "text": "Name, photo and email. You type your programme and year yourself. Nobody’s profile is pulled in, and nothing is posted to LinkedIn."}},
     {"@type": "Question", "name": "How do you keep strangers out?", "acceptedAnswer": {"@type": "Answer", "text": "A newcomer states their programme and year, and two people already on that shelf confirm they studied together. The first five people on a new shelf join without confirmation."}},
@@ -295,6 +296,40 @@ p { margin: 0; }
 .flow b { display: block; font-size: 17px; }
 .flow span { color: var(--ink-2); font-size: 16px; }
 @media (max-width: 960px) { .sp-grid { grid-template-columns: 1fr; gap: 44px; } }
+/* announcements */
+.ann { display: grid; grid-template-columns: 210px minmax(0, 1fr) 260px; }
+.chan, .newpost { padding: 18px 16px; font-size: 14.5px; }
+.chan { border-right: 1px solid var(--hair); }
+.newpost { border-left: 1px solid var(--hair); background: #FBFBFA; }
+.chan h5, .newpost h5 { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.chan ul { margin: 0; padding: 0; list-style: none; }
+.chan li { display: flex; justify-content: space-between; align-items: center; padding: 8px 9px; border-radius: 5px; }
+.chan li.on { background: var(--school-soft); font-weight: 600; }
+.chan li b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--school); color: #fff; font: 600 11.5px/20px var(--font); text-align: center; }
+.chan p { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.alist { padding: 18px 20px; background: #FAFAF8; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.an { background: #fff; border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
+.an-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.an .kind { margin: 0; }
+.kind.reunion { background: #F3ECDD; color: #7A5A1C; }
+.kind.meet { background: #E2EFE8; color: #24603F; }
+.kind.job { background: var(--school-soft); color: var(--school); }
+.an .when { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.an h3 { margin-top: 8px; font-size: 17px; }
+.an p { margin-top: 4px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.an-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); }
+.an .go { padding: 5px 11px; border-radius: 5px; border: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.fld { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--hair); font-size: 13.5px; }
+.fld span { color: var(--muted); }
+.fld b { font-weight: 600; text-align: right; }
+.postbtn { display: grid; place-items: center; height: 42px; margin-top: 14px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; }
+@media (max-width: 1060px) { .ann { grid-template-columns: minmax(0, 1fr) 250px; } .chan { display: none; } }
+@media (max-width: 760px) { .ann { grid-template-columns: 1fr; } .newpost { border-left: 0; border-top: 1px solid var(--hair); } .alist { padding: 14px 12px; } }
+.points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+.points b { display: block; font-size: 17px; margin-bottom: 6px; }
+.points p { font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 900px) { .points { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .points { grid-template-columns: 1fr; } }
 .case-wrap { margin-top: 72px; }
 /* office */
 .office { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
@@ -375,6 +410,7 @@ footer a:hover { color: var(--ink); }
     <a href="/" class="brand">webmorp.art <span>class shelves</span></a>
     <nav class="nav" aria-label="Page sections">
       <a href="#card">The card</a>
+      <a href="#announcements">Announcements</a>
       <a href="#spread">How it spreads</a>
       <a href="#launch">Launch</a>
       <a href="#faq">FAQ</a>
@@ -390,7 +426,7 @@ footer a:hover { color: var(--ink); }
     <div class="hero-top">
       <h1>Every class gets a shelf. Every graduate gets one card.</h1>
       <div class="hero-side">
-        <p class="lede">On the card goes what someone is doing this year: a product, a link, a short story or the latest win. It stays on the shelf instead of sinking in the class chat, and it travels as one link that anyone can open. For universities, business schools, schools and companies.</p>
+        <p class="lede">On the card goes what someone is doing this year: a product, a link, a short story or the latest win. Next to the shelf, anyone can post an announcement to their class or to all alumni: looking for work, a reunion, beers on Friday. For universities, business schools, schools and companies.</p>
         <div class="hero-cta">
           <a href="#contact" class="btn btn-primary">Set up a pilot class</a>
           <a href="#spread" class="btn btn-ghost">How it spreads</a>
@@ -402,7 +438,7 @@ footer a:hover { color: var(--ink); }
       <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">alumni.halverton.edu/mba-2022</span></div>
       <div class="app-nav" aria-hidden="true">
         <span class="crest"><i>H</i>Halverton Business School</span>
-        <span>All classes</span><span class="on">MBA 2022</span><span>MBA 2021</span><span>MBA 2023</span>
+        <span class="on">MBA 2022 shelf</span><span>Announcements</span><span>All classes</span>
         <span class="me">NB</span>
       </div>
       <div class="board">
@@ -472,7 +508,7 @@ footer a:hover { color: var(--ink); }
 <section class="sect">
   <div class="wrap">
     <div class="head">
-      <h2>Your alumni already talk in WhatsApp and show off on LinkedIn. Neither keeps the class.</h2>
+      <h2>Your alumni already talk in WhatsApp and show off on LinkedIn. Neither keeps the class together.</h2>
       <p>The shelf doesn’t replace either one. It holds the part that gets lost between them.</p>
     </div>
     <div class="vs">
@@ -488,8 +524,8 @@ footer a:hover { color: var(--ink); }
       </div>
       <div class="ours">
         <h3>The class shelf</h3>
-        <p class="good">One card per person, always in the same place.</p>
-        <p class="miss">Open the shelf and see what everyone in your class is doing this year. The chat stays in WhatsApp; what is worth keeping stays here.</p>
+        <p class="good">One card per person, plus announcements with a date.</p>
+        <p class="miss">Open it and see what your class is doing this year and what is coming up: who is hiring, when the reunion is, who is in Lisbon on Friday. Small talk stays in WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -519,6 +555,62 @@ footer a:hover { color: var(--ink); }
       </div>
       <div class="foot"><span>Updated 2 days ago</span><span>Share card</span></div>
     </article>
+  </div>
+</section>
+
+<section class="sect" id="announcements">
+  <div class="wrap">
+    <div class="head">
+      <h2>Announcements: to your class or to every alumnus.</h2>
+      <p>Anyone confirmed can post one: looking for work, a reunion, beers on Friday, a role on their team. The card says who you are; an announcement says what is happening now, and it leaves the channel when its date has passed.</p>
+    </div>
+    <div class="win">
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">alumni.halverton.edu/announcements</span></div>
+      <div class="ann">
+        <div class="chan" aria-hidden="true">
+          <h5>Channels</h5>
+          <ul>
+            <li class="on"><span>MBA 2022</span><b>3</b></li>
+            <li><span>All alumni</span><b>12</b></li>
+          </ul>
+          <p>Your class channel and one shared by everyone. A post goes to one or both.</p>
+        </div>
+        <div class="alist">
+          <article class="an">
+            <div class="an-top"><span class="kind reunion">Reunion</span><span class="when">Sat 12 June · Halverton campus</span></div>
+            <h3>MBA 2022 five-year reunion</h3>
+            <p>Dinner in the old library, then the bar on Kings Road. Partners welcome. Need a head count by 1 May.</p>
+            <div class="an-foot"><span class="by-line">Marta Silva · MBA 2022</span><span class="go">I’m in · 41</span></div>
+          </article>
+          <article class="an">
+            <div class="an-top"><span class="kind meet">Meetup</span><span class="when">Fri 11 Dec, 19:00 · Lisbon</span></div>
+            <h3>Beers in Cais do Sodré</h3>
+            <p>Anyone from Halverton in Lisbon this Friday? Table for ten at the usual place.</p>
+            <div class="an-foot"><span class="by-line">Aiko Tanaka · MBA 2022 · to All alumni too</span><span class="go">I’m in · 9</span></div>
+          </article>
+          <article class="an">
+            <div class="an-top"><span class="kind job">Looking for work</span><span class="when">Open until 31 January</span></div>
+            <h3>Product lead, climate or energy, Berlin or remote</h3>
+            <p>Eight years in B2B product, last four at a grid-storage startup that was acquired. Happy to send a CV to anyone who asks.</p>
+            <div class="an-foot"><span class="by-line">Lukas Berger · MBA 2022</span><span class="go">Reply · 6</span></div>
+          </article>
+        </div>
+        <div class="newpost" aria-hidden="true">
+          <h5>New announcement</h5>
+          <div class="fld"><span>Type</span><b>Meetup</b></div>
+          <div class="fld"><span>Post to</span><b>MBA 2022 + All alumni</b></div>
+          <div class="fld"><span>When</span><b>Fri 11 Dec, 19:00</b></div>
+          <div class="fld"><span>Ends</span><b>After the date</b></div>
+          <span class="postbtn">Post announcement</span>
+        </div>
+      </div>
+    </div>
+    <div class="points">
+      <div><b>Anyone can post</b><p>Every confirmed member, not just the alumni office. No approval needed for a beer.</p></div>
+      <div><b>Class or everyone</b><p>Pick the class channel, the all-alumni channel, or both. People see only the channels they belong to.</p></div>
+      <div><b>A type and an end date</b><p>Looking for work, hiring, reunion, meetup, help. When the date passes, the post moves to the archive.</p></div>
+      <div><b>“I’m in” instead of 40 replies</b><p>One tap to join, a count everyone can see, and the organiser gets the list of names.</p></div>
+    </div>
   </div>
 </section>
 
@@ -614,6 +706,7 @@ footer a:hover { color: var(--ink); }
       <h2>For the alumni office: a live picture of what your graduates do.</h2>
       <ul class="office-list">
         <li><b>Your brand and domain</b><span>Crest, colours and class names are yours. Shelves live on your domain.</span></li>
+        <li><b>Events without the spreadsheet</b><span>Post a reunion to a class or to everyone and get the “I’m in” list by name.</span></li>
         <li><b>Stories you can use</b><span>With the author’s permission, a card becomes a newsletter item, a case for admissions or a speaker for the next event.</span></li>
         <li><b>Which classes are alive</b><span>See where shelves are filling and where nobody has posted yet, and send the next invitation there.</span></li>
         <li><b>Your data</b><span>Export classes and cards at any time. People edit or delete their own card.</span></li>
@@ -640,7 +733,7 @@ footer a:hover { color: var(--ink); }
         <div class="queue">
           <div><span>Newcomers waiting for a second classmate</span><span>7</span></div>
           <div><span>Cards waiting for permission to feature</span><span>4</span></div>
-          <div><span>Reported replies</span><span>0</span></div>
+          <div><span>Reported announcements</span><span>1</span></div>
         </div>
       </div>
     </div>
@@ -686,12 +779,13 @@ footer a:hover { color: var(--ink); }
   <div class="wrap faq">
     <h2>Questions</h2>
     <dl>
-      <div><dt>Is this another chat app?</dt><dd>No. Small talk stays in WhatsApp or wherever your class already talks. The shelf keeps what would otherwise sink in the chat: each person’s current card and the replies under it.</dd></div>
+      <div><dt>Is this another chat app?</dt><dd>No. Small talk stays in WhatsApp or wherever your class already talks. Here live the things that sink in a chat: each person’s current card, and announcements with a date that people can join with one tap.</dd></div>
       <div><dt>Do people need an account to see a card?</dt><dd>No. A card link opens straight away, with the rest of the class shelf around it. An account is needed only to post your own card or reply.</dd></div>
       <div><dt>What does LinkedIn sign-in take from my profile?</dt><dd>Name, photo and email. You type your programme and year yourself. Nobody’s profile is pulled in, and nothing is posted to LinkedIn. Google sign-in is there for people without LinkedIn.</dd></div>
       <div><dt>How do you keep strangers out?</dt><dd>Classmates vouch for each other. A newcomer states their programme and year, and two people already on that shelf confirm they studied together. Until then the newcomer can read but not post. The first five people on a new shelf join without confirmation, so a class can get started.</dd></div>
       <div><dt>How do we launch without an empty shelf?</dt><dd>Start with one class. Collect the first ten cards from people you know, then share that shelf. A full shelf is worth forwarding; an empty one isn’t.</dd></div>
-      <div><dt>Can people ask each other for jobs or intros?</dt><dd>They can, in a reply or privately, but the shelf isn’t a request board. It shows what people are doing; the conversations that follow happen wherever they like.</dd></div>
+      <div><dt>Who can post announcements, and where?</dt><dd>Any confirmed member. Each announcement has a type (looking for work, hiring, reunion, meetup, help), goes to the class channel, the all-alumni channel or both, and moves to the archive when its date has passed.</dd></div>
+      <div><dt>Won’t the all-alumni channel turn into spam?</dt><dd>Each person can have only a few announcements live at once, every post has an end date, and members can report a post to the alumni office. Class channels stay small by design.</dd></div>
       <div><dt>Who owns the data?</dt><dd>You do. Shelves run on your domain, and you can export classes and cards at any time. Each person edits or deletes their own card.</dd></div>
       <div><dt>How much does it cost?</dt><dd>It depends on the number of classes, your domain and branding, and the integrations you need. Email us and we will send a quote.</dd></div>
     </dl>
