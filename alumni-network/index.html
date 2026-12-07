@@ -55,6 +55,7 @@
     {"@type": "Question", "name": "Is this another chat app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Small talk stays in WhatsApp or wherever your class already talks. The shelf keeps what would otherwise sink in the chat: each person’s current card and the replies under it."}},
     {"@type": "Question", "name": "Do people need an account to see a card?", "acceptedAnswer": {"@type": "Answer", "text": "No. A card link opens straight away, with the rest of the class shelf around it. An account is needed only to post your own card or reply."}},
     {"@type": "Question", "name": "What does LinkedIn sign-in take from my profile?", "acceptedAnswer": {"@type": "Answer", "text": "Name, photo and email. You type your programme and year yourself. Nobody’s profile is pulled in, and nothing is posted to LinkedIn."}},
+    {"@type": "Question", "name": "How do you keep strangers out?", "acceptedAnswer": {"@type": "Answer", "text": "A newcomer states their programme and year, and two people already on that shelf confirm they studied together. The first five people on a new shelf join without confirmation."}},
     {"@type": "Question", "name": "How do we launch without an empty shelf?", "acceptedAnswer": {"@type": "Answer", "text": "Start with one class. Collect the first ten cards from people you know, then share that shelf. A full shelf is worth forwarding; an empty one isn’t."}},
     {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the number of classes, your domain and branding, and the integrations you need. Email us and we will send a quote."}}
   ]
@@ -502,6 +503,7 @@ footer a:hover { color: var(--ink); }
       <ul class="rules">
         <li><b>What goes on it</b><span>A product, a link, a short story or the latest win. A few lines, one link at most.</span></li>
         <li><b>Replies underneath</b><span>Ordinary replies from classmates: congratulations, questions, “send me the deck”. No separate messenger.</span></li>
+        <li><b>Only your class</b><span>To post, you are confirmed by two classmates from your year. Strangers can read a shared card, not post on the shelf.</span></li>
         <li><b>Always current</b><span>The shelf shows when each card was last updated, so you see this year, not 2023.</span></li>
       </ul>
     </div>
@@ -531,7 +533,7 @@ footer a:hover { color: var(--ink); }
         <li><b>Nadia posts her card</b><span>Her product, one link to the website, two lines about it.</span></li>
         <li><b>She drops the card link in the MBA chat</b><span>It is her news, so she has a reason to share it.</span></li>
         <li><b>Classmates open it with no account</b><span>They see Nadia’s card and the rest of the MBA 2022 shelf around it.</span></li>
-        <li><b>To answer with their own, they sign in</b><span>LinkedIn gives name, photo and email. Programme and year they type themselves.</span></li>
+        <li><b>To answer with their own, they sign in</b><span>LinkedIn gives name, photo and email. They type programme and year, and two classmates from that year confirm them.</span></li>
         <li><b>And they forward their card to their own people</b><span>Friends from MBA 2021 and 2023 open it, and the next shelves start to fill.</span></li>
       </ol>
       <div class="wa" role="img" aria-label="A class WhatsApp chat where a card link is shared with a preview">
@@ -583,14 +585,14 @@ footer a:hover { color: var(--ink); }
       <p class="lede" style="margin-top:20px;font-size:18px">A link to a shelf with two cards isn’t worth forwarding. So the launch starts small: one class, ten cards from people who know each other, and only then the link goes out.</p>
       <ol class="steps">
         <li><b>Pick one pilot class</b><span>Usually a recent, close-knit one: an MBA intake, a leavers’ year, a team that moved on together.</span></li>
-        <li><b>Collect the first ten cards</b><span>The alumni office or a class volunteer asks ten people they know. We help with the wording.</span></li>
+        <li><b>Collect the first ten cards</b><span>The alumni office or a class volunteer asks ten people they know. The first five on a shelf join directly; from the sixth on, two classmates confirm each newcomer.</span></li>
         <li><b>Share the full shelf</b><span>Into the class chat. From there, cards travel to the neighbouring classes on their own.</span></li>
       </ol>
     </div>
-    <div class="login" role="img" aria-label="Sign-in screen: Continue with LinkedIn, then the person types their programme and year">
+    <div class="login" role="img" aria-label="Sign-in screen: Continue with LinkedIn, the person types their programme and year, and two classmates confirm them">
       <span class="crest"><i>H</i>Halverton Business School</span>
       <h3>Add your card to MBA 2022</h3>
-      <p>Seeing cards needs no account. Posting one does.</p>
+      <p>Seeing cards needs no account. Posting one does, and two classmates confirm you.</p>
       <div class="sso">
         <span class="li"><i>in</i>Continue with LinkedIn</span>
         <span>Continue with Google</span>
@@ -599,8 +601,9 @@ footer a:hover { color: var(--ink); }
         <div><span>Name, photo, email</span><span style="color:var(--muted)">from LinkedIn</span></div>
         <div><span>Programme: MBA</span><span style="color:var(--muted)">you type it</span></div>
         <div><span>Year: 2022</span><span style="color:var(--muted)">you type it</span></div>
+        <div><span>Tomás Ruiz, Priya Nair</span><em>Confirmed 2 of 2</em></div>
       </div>
-      <p class="fine">Nobody’s profile is pulled in, and nothing is posted to LinkedIn.</p>
+      <p class="fine">Two people already on the MBA 2022 shelf confirm that you studied with them. The first five on a new shelf join without confirmation. Nobody’s profile is pulled in, and nothing is posted to LinkedIn.</p>
     </div>
   </div>
 </section>
@@ -635,6 +638,7 @@ footer a:hover { color: var(--ink); }
           <div class="bar"><span>MBA 2024</span><s style="--w:9%"></s><span>9%</span></div>
         </div>
         <div class="queue">
+          <div><span>Newcomers waiting for a second classmate</span><span>7</span></div>
           <div><span>Cards waiting for permission to feature</span><span>4</span></div>
           <div><span>Reported replies</span><span>0</span></div>
         </div>
@@ -685,6 +689,7 @@ footer a:hover { color: var(--ink); }
       <div><dt>Is this another chat app?</dt><dd>No. Small talk stays in WhatsApp or wherever your class already talks. The shelf keeps what would otherwise sink in the chat: each person’s current card and the replies under it.</dd></div>
       <div><dt>Do people need an account to see a card?</dt><dd>No. A card link opens straight away, with the rest of the class shelf around it. An account is needed only to post your own card or reply.</dd></div>
       <div><dt>What does LinkedIn sign-in take from my profile?</dt><dd>Name, photo and email. You type your programme and year yourself. Nobody’s profile is pulled in, and nothing is posted to LinkedIn. Google sign-in is there for people without LinkedIn.</dd></div>
+      <div><dt>How do you keep strangers out?</dt><dd>Classmates vouch for each other. A newcomer states their programme and year, and two people already on that shelf confirm they studied together. Until then the newcomer can read but not post. The first five people on a new shelf join without confirmation, so a class can get started.</dd></div>
       <div><dt>How do we launch without an empty shelf?</dt><dd>Start with one class. Collect the first ten cards from people you know, then share that shelf. A full shelf is worth forwarding; an empty one isn’t.</dd></div>
       <div><dt>Can people ask each other for jobs or intros?</dt><dd>They can, in a reply or privately, but the shelf isn’t a request board. It shows what people are doing; the conversations that follow happen wherever they like.</dd></div>
       <div><dt>Who owns the data?</dt><dd>You do. Shelves run on your domain, and you can export classes and cards at any time. Each person edits or deletes their own card.</dd></div>
