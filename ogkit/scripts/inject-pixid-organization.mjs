@@ -20,6 +20,7 @@ const HTML_GLOBS = [
   'startup/index.html',
   'support-bot/index.html',
   'support-bot/ru/index.html',
+  'alumni-network/index.html',
   'channel/index.html',
   'channel/ru/index.html',
   'channel/guides/*.html',
