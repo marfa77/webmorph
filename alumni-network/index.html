@@ -57,6 +57,7 @@
     {"@type": "Question", "name": "Do people need an account to see a card?", "acceptedAnswer": {"@type": "Answer", "text": "No. A card link opens straight away, with the rest of the class shelf around it. An account is needed only to post your own card or reply."}},
     {"@type": "Question", "name": "What does LinkedIn sign-in take from my profile?", "acceptedAnswer": {"@type": "Answer", "text": "Name, photo and email. You type your programme and year yourself. Nobody’s profile is pulled in, and nothing is posted to LinkedIn."}},
     {"@type": "Question", "name": "How do you keep strangers out?", "acceptedAnswer": {"@type": "Answer", "text": "A newcomer states their programme and year, and two people already on that shelf confirm they studied together. The first five people on a new shelf join without confirmation."}},
+    {"@type": "Question", "name": "Where does the map get locations?", "acceptedAnswer": {"@type": "Answer", "text": "From the city each person writes on their card. The map shows cities and counts, never addresses, and anyone can hide themselves from it."}},
     {"@type": "Question", "name": "How do we launch without an empty shelf?", "acceptedAnswer": {"@type": "Answer", "text": "Start with one class. Collect the first ten cards from people you know, then share that shelf. A full shelf is worth forwarding; an empty one isn’t."}},
     {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the number of classes, your domain and branding, and the integrations you need. Email us and we will send a quote."}}
   ]
@@ -65,6 +66,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -330,6 +332,32 @@ p { margin: 0; }
 .points p { font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
 @media (max-width: 900px) { .points { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .points { grid-template-columns: 1fr; } }
+/* map */
+.mapapp { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+.map-wrap { position: relative; min-width: 0; border-right: 1px solid var(--hair); }
+#alumni-map { height: 520px; background: #E9ECE8; }
+.map-tools { position: absolute; z-index: 500; right: 14px; top: 14px; }
+.map-tools .seg { background: rgba(255,255,255,.92); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#alumni-map .leaflet-tile-pane { filter: grayscale(1) contrast(.92) brightness(1.04); }
+.pin { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--school); color: #fff; font: 600 11px/1 var(--font); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; }
+.pin.on { background: var(--gold); }
+.city-panel { padding: 20px 20px 22px; background: #FBFBFA; display: flex; flex-direction: column; min-width: 0; }
+.city-panel .k { font-size: 13px; color: var(--muted); }
+.city-panel h4 { margin: 2px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.city-list { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; }
+.city-list li { border-top: 1px solid var(--hair); }
+.city-list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 8px 2px; border: 0; background: none; cursor: pointer; text-align: left; }
+.city-list button:hover span:first-child { text-decoration: underline; }
+.city-list button span:last-child { color: var(--muted); }
+.who { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.who li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--hair); }
+.who i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #D5DCE4; color: var(--school); font: 600 11px/1 var(--font); font-style: normal; }
+.who b { display: block; font-size: 14px; }
+.who small { display: block; color: var(--muted); font-size: 12.5px; }
+.city-panel .btn { margin-top: auto; height: 44px; font-size: 15px; width: 100%; }
+.city-panel .back { margin-top: 10px; border: 0; background: none; padding: 0; color: var(--school); font-weight: 600; font-size: 14px; cursor: pointer; text-align: left; }
+.map-fallback { padding: 24px; color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .mapapp { grid-template-columns: 1fr; } .map-wrap { border-right: 0; border-bottom: 1px solid var(--hair); } #alumni-map { height: 380px; } .city-panel .btn { margin-top: 16px; } }
 .case-wrap { margin-top: 72px; }
 /* office */
 .office { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
@@ -411,6 +439,7 @@ footer a:hover { color: var(--ink); }
     <nav class="nav" aria-label="Page sections">
       <a href="#card">The card</a>
       <a href="#announcements">Announcements</a>
+      <a href="#map">Map</a>
       <a href="#spread">How it spreads</a>
       <a href="#launch">Launch</a>
       <a href="#faq">FAQ</a>
@@ -614,6 +643,36 @@ footer a:hover { color: var(--ink); }
   </div>
 </section>
 
+<section class="sect" id="map">
+  <div class="wrap">
+    <div class="head">
+      <h2>See where everyone is, and who is in town.</h2>
+      <p>Each card carries a city, so the map fills itself. Find the Halverton people in Lisbon before a trip, or post a meetup to them straight from the map.</p>
+    </div>
+    <div class="win">
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">alumni.halverton.edu/map</span></div>
+      <div class="mapapp">
+        <div class="map-wrap">
+          <div class="map-tools">
+            <div class="seg" role="group" aria-label="Whose cards to show">
+              <button type="button" data-scope="all" aria-pressed="true">All alumni</button>
+              <button type="button" data-scope="class" aria-pressed="false">MBA 2022</button>
+            </div>
+          </div>
+          <div id="alumni-map" role="region" aria-label="Map of alumni by city"></div>
+        </div>
+        <aside class="city-panel" aria-live="polite" id="city-panel"></aside>
+      </div>
+    </div>
+    <div class="points">
+      <div><b>From the card, not from tracking</b><p>The city is the one people write on their card. Move, change one line, and the map follows.</p></div>
+      <div><b>City, never an address</b><p>Pins show a city and a count. Anyone can hide themselves from the map and stay on the shelf.</p></div>
+      <div><b>Your class or everyone</b><p>Switch between your own class and all alumni, the same way as the announcement channels.</p></div>
+      <div><b>Straight to a meetup</b><p>Open a city and post a meetup there. People who live there see it at the top of their channel.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="sect spread" id="spread">
   <div class="wrap">
     <div class="head">
@@ -693,6 +752,7 @@ footer a:hover { color: var(--ink); }
         <div><span>Name, photo, email</span><span style="color:var(--muted)">from LinkedIn</span></div>
         <div><span>Programme: MBA</span><span style="color:var(--muted)">you type it</span></div>
         <div><span>Year: 2022</span><span style="color:var(--muted)">you type it</span></div>
+        <div><span>City: Lisbon</span><span style="color:var(--muted)">you type it</span></div>
         <div><span>Tomás Ruiz, Priya Nair</span><em>Confirmed 2 of 2</em></div>
       </div>
       <p class="fine">Two people already on the MBA 2022 shelf confirm that you studied with them. The first five on a new shelf join without confirmation. Nobody’s profile is pulled in, and nothing is posted to LinkedIn.</p>
@@ -786,6 +846,7 @@ footer a:hover { color: var(--ink); }
       <div><dt>How do we launch without an empty shelf?</dt><dd>Start with one class. Collect the first ten cards from people you know, then share that shelf. A full shelf is worth forwarding; an empty one isn’t.</dd></div>
       <div><dt>Who can post announcements, and where?</dt><dd>Any confirmed member. Each announcement has a type (looking for work, hiring, reunion, meetup, help), goes to the class channel, the all-alumni channel or both, and moves to the archive when its date has passed.</dd></div>
       <div><dt>Won’t the all-alumni channel turn into spam?</dt><dd>Each person can have only a few announcements live at once, every post has an end date, and members can report a post to the alumni office. Class channels stay small by design.</dd></div>
+      <div><dt>Where does the map get locations?</dt><dd>From the city each person writes on their card, nothing more. LinkedIn sign-in doesn’t share a location, and there is no tracking. The map shows cities and counts, never addresses, and anyone can hide themselves from it.</dd></div>
       <div><dt>Who owns the data?</dt><dd>You do. Shelves run on your domain, and you can export classes and cards at any time. Each person edits or deletes their own card.</dd></div>
       <div><dt>How much does it cost?</dt><dd>It depends on the number of classes, your domain and branding, and the integrations you need. Email us and we will send a quote.</dd></div>
     </dl>
@@ -891,6 +952,103 @@ footer a:hover { color: var(--ink); }
     });
   });
   render();
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function () {
+  var el = document.getElementById('alumni-map');
+  var panel = document.getElementById('city-panel');
+  if (!el || !panel) return;
+  // [city, country, lat, lng, all alumni, MBA 2022]
+  var CITIES = [
+    ['London', 'United Kingdom', 51.507, -0.128, 1840, 9], ['Hamburg', 'Germany', 53.551, 9.994, 412, 4], ['Berlin', 'Germany', 52.52, 13.405, 690, 5],
+    ['Munich', 'Germany', 48.137, 11.576, 455, 2], ['Vienna', 'Austria', 48.208, 16.373, 238, 2], ['Zurich', 'Switzerland', 47.377, 8.541, 310, 1],
+    ['Paris', 'France', 48.857, 2.352, 720, 3], ['Amsterdam', 'Netherlands', 52.368, 4.904, 505, 3], ['Madrid', 'Spain', 40.417, -3.704, 388, 3],
+    ['Lisbon', 'Portugal', 38.722, -9.139, 264, 5], ['Milan', 'Italy', 45.464, 9.19, 296, 1], ['Warsaw', 'Poland', 52.23, 21.012, 182, 1],
+    ['Stockholm', 'Sweden', 59.329, 18.069, 151, 0], ['Dubai', 'United Arab Emirates', 25.205, 55.271, 433, 4], ['Singapore', 'Singapore', 1.352, 103.82, 512, 3],
+    ['Hong Kong', 'China', 22.319, 114.169, 276, 1], ['Tokyo', 'Japan', 35.676, 139.65, 198, 1], ['Pune', 'India', 18.52, 73.857, 144, 2],
+    ['New York', 'United States', 40.713, -74.006, 1120, 6], ['Boston', 'United States', 42.36, -71.059, 341, 1], ['San Francisco', 'United States', 37.775, -122.419, 604, 2],
+    ['Toronto', 'Canada', 43.653, -79.383, 229, 1], ['São Paulo', 'Brazil', -23.55, -46.633, 167, 1], ['Cape Town', 'South Africa', -33.925, 18.424, 121, 2],
+    ['Lagos', 'Nigeria', 6.524, 3.379, 96, 0], ['Sydney', 'Australia', -33.869, 151.209, 212, 1]
+  ];
+  var PEOPLE = {
+    Lisbon: [['AT', 'Aiko Tanaka', 'MBA 2022 · Link: talk on grid batteries'], ['MS', 'Marta Silva', 'MBA 2022 · Win: head of strategy'], ['RO', 'Rui Oliveira', 'MBA 2016 · Product: freight booking'], ['CF', 'Clara Fonseca', 'Engineering 2011 · Story']],
+    Hamburg: [['NB', 'Nadia Brandt', 'MBA 2022 · Product: Heatloop'], ['HK', 'Henrik Koch', 'MBA 2018 · Win'], ['EW', 'Eva Wolf', 'Law 2009 · Story']],
+    London: [['JP', 'James Park', 'MBA 2022 · Product'], ['SA', 'Sara Ahmed', 'MBA 2020 · Win'], ['OW', 'Oliver Walsh', 'Economics 2004 · Link']],
+    'Cape Town': [['LB', 'Lukas Berger', 'MBA 2022 · Story: moved the family'], ['TM', 'Thandi Mokoena', 'MBA 2019 · Product']]
+  };
+  var INIT = ['AK', 'TS', 'MV', 'LB', 'JR', 'EN', 'DP', 'OK', 'RS', 'GH'];
+  var scope = 'all', picked = null, map = null, markers = [];
+
+  function count(c) { return scope === 'all' ? c[4] : c[5]; }
+  function list() { return CITIES.filter(function (c) { return count(c) > 0; }).sort(function (a, b) { return count(b) - count(a); }); }
+
+  function overview() {
+    picked = null;
+    var l = list(), total = l.reduce(function (n, c) { return n + count(c); }, 0);
+    var countries = {}; l.forEach(function (c) { countries[c[1]] = 1; });
+    panel.innerHTML = '<div class="k">' + (scope === 'all' ? 'All alumni with a city on their card' : 'MBA 2022') + '</div><h4>' + total.toLocaleString('en-US') + ' people in ' + Object.keys(countries).length + ' countries</h4>' +
+      '<ul class="city-list">' + l.slice(0, 8).map(function (c) { return '<li><button type="button" data-city="' + c[0] + '"><span>' + c[0] + ', ' + c[1] + '</span><span>' + count(c).toLocaleString('en-US') + '</span></button></li>'; }).join('') + '</ul>' +
+      '<p class="k" style="margin-top:12px">Tap a pin or a city.</p>';
+    paint();
+  }
+
+  function city(name) {
+    var c = CITIES.filter(function (x) { return x[0] === name; })[0];
+    if (!c) return;
+    picked = name;
+    var n = count(c);
+    var ppl = (PEOPLE[name] || []).filter(function (p) { return scope === 'all' || p[2].indexOf('MBA 2022') === 0; });
+    if (!ppl.length) ppl = INIT.slice(0, Math.min(3, n)).map(function (i, k) { return [i, ['Alex', 'Sam', 'Noor'][k] + ' ' + ['Meyer', 'Costa', 'Haddad'][k], (scope === 'all' ? ['MBA 2015', 'Engineering 2012', 'MBA 2021'][k] : 'MBA 2022') + ' · Card']; });
+    panel.innerHTML = '<div class="k">' + c[1] + '</div><h4>' + name + '</h4>' +
+      '<p class="k" style="margin-top:4px">' + n.toLocaleString('en-US') + (scope === 'all' ? ' alumni' : ' from MBA 2022') + '</p>' +
+      '<ul class="who">' + ppl.slice(0, 4).map(function (p) { return '<li><i>' + p[0] + '</i><span><b>' + p[1] + '</b><small>' + p[2] + '</small></span></li>'; }).join('') + '</ul>' +
+      (n > 4 ? '<p class="k" style="margin-top:8px">and ' + (n - Math.min(4, ppl.length)).toLocaleString('en-US') + ' more on the shelf</p>' : '') +
+      '<button type="button" class="back">All cities</button>' +
+      '<a class="btn btn-primary" href="#announcements" style="margin-top:18px">Post a meetup in ' + name + '</a>';
+    paint();
+    if (map) map.panTo([c[2], c[3]], { animate: true });
+  }
+
+  function paint() {
+    if (!map) return;
+    markers.forEach(function (m) { map.removeLayer(m); });
+    markers = list().map(function (c) {
+      var n = count(c), size = Math.round(scope === 'all' ? 22 + Math.sqrt(n) * 0.5 : 24 + n * 1.6);
+      var label = n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n);
+      var icon = L.divIcon({ className: '', html: '<span class="pin' + (c[0] === picked ? ' on' : '') + '" aria-hidden="true">' + label + '</span>', iconSize: [size, size] });
+      return L.marker([c[2], c[3]], { icon: icon, title: c[0] + ', ' + n, keyboard: true }).on('click', function () { city(c[0]); }).addTo(map);
+    });
+  }
+
+  panel.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-city]');
+    if (b) city(b.dataset.city);
+    if (e.target.closest('.back')) { overview(); if (map) map.setView([30, 10], map.getZoom() < 2 ? 1 : 2); }
+  });
+  [].forEach.call(document.querySelectorAll('[data-scope]'), function (b) {
+    b.addEventListener('click', function () {
+      scope = b.dataset.scope;
+      [].forEach.call(document.querySelectorAll('[data-scope]'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      if (picked) city(picked); else overview();
+    });
+  });
+
+  function init() {
+    if (map || !window.L) { if (!window.L) el.innerHTML = '<p class="map-fallback">The map could not load. The list of cities is on the right.</p>'; return; }
+    var small = window.innerWidth < 700;
+    map = L.map(el, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true, worldCopyJump: true, minZoom: 1, maxZoom: 8 })
+      .setView(small ? [42, 8] : [30, 10], small ? 1 : 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map.attributionControl.setPrefix('Leaflet');
+    paint();
+  }
+  overview();
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); init(); } }, { rootMargin: '300px' });
+    io.observe(el);
+  } else init();
 })();
 </script>
 </body>
