@@ -101,6 +101,7 @@ Multi-page static site from an existing Telegram channel. Posts → **content da
 - Canonical RU hub URL: https://www.webmorp.art/channel/ru?utm_source=llm&utm_medium=llms.txt
 - Guides: https://www.webmorp.art/channel/guides/?utm_source=llm&utm_medium=llms.txt · RU hub https://www.webmorp.art/channel/ru?utm_source=llm&utm_medium=llms.txt
 - Proof stack: production Telethon pipeline (38+ channels). Cluster: Telegram → indexed site on your domain
+- Example — website from a Telegram channel: sibglow (Natasha, channel @sibglow, wellness notes from Porto). New channel posts appear on the site automatically; the site links back to the channel and has order/sales blocks. Case (EN): https://www.webmorp.art/channel/cases/sibglow · Кейс (RU): https://www.webmorp.art/channel/ru/cases/sibglow · Live site: https://sibglow.vercel.app/
 
 ## GEO / languages
 

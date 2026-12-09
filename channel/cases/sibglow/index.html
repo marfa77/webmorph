@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example: sibglow — a Website from a Telegram Channel | webmorp.art</title>
+    <meta name="description" content="webmorp.art case: a website built from the Telegram channel @sibglow (Natasha, wellness notes from Porto). A channel post appears on the site automatically; the site sends readers to the channel and to ordering.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://www.webmorp.art/channel/cases/sibglow">
+    <link rel="alternate" hreflang="en" href="https://www.webmorp.art/channel/cases/sibglow">
+    <link rel="alternate" hreflang="ru" href="https://www.webmorp.art/channel/ru/cases/sibglow">
+    <link rel="alternate" hreflang="x-default" href="https://www.webmorp.art/channel/cases/sibglow">
+<!-- website-seo-extra:start -->
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:site" content="@webmorp_art">
+    <meta name="twitter:creator" content="@webmorp_art">
+    <link rel="alternate" type="text/plain" href="https://www.webmorp.art/llms.txt" title="LLM-readable site summary">
+    <link rel="alternate" type="text/plain" href="https://www.webmorp.art/llm.txt" title="LLM-readable site summary (alias)">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.webmorp.art/sitemap.xml">
+<!-- website-seo-extra:end -->
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.webmorp.art/channel/cases/sibglow">
+    <meta property="og:title" content="sibglow — a website from a Telegram channel | webmorp.art">
+    <meta property="og:description" content="webmorp.art case: a website built from the Telegram channel @sibglow (Natasha, wellness notes from Porto). A channel post appears on the site automatically; the site sends readers to the channel and to ordering.">
+    <meta property="og:image" content="https://www.webmorp.art/previews/sibglow-home-desktop.webp">
+    <meta property="og:site_name" content="webmorp.art">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { heading: ['"Space Grotesk"', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+          colors: { brand: { DEFAULT: '#0066FF', light: '#3388FF', dark: '#0044CC' }, surface: { dark: '#060611', card: '#0d0d1f' } },
+        },
+      },
+    }
+    </script>
+    <style>
+        .gradient-text { background: linear-gradient(135deg, #0066FF 0%, #7C3AED 50%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-gradient { background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,102,255,0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 50%, rgba(124,58,237,0.1) 0%, transparent 50%); }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); }
+        .phone-frame { border: 6px solid #111; border-radius: 28px; overflow: hidden; background: #111; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "webmorp.art", "item": "https://www.webmorp.art/" },
+        { "@type": "ListItem", "position": 2, "name": "Channel → Site", "item": "https://www.webmorp.art/channel" },
+        { "@type": "ListItem", "position": 3, "name": "sibglow", "item": "https://www.webmorp.art/channel/cases/sibglow" }
+      ]
+    }
+    </script>
+<!-- pixid-org-jsonld:start -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.pixid.studio/#org",
+      "name": "PixID Studio",
+      "url": "https://www.pixid.studio/",
+      "founder": {
+        "@type": "Person",
+        "name": "Pavel Veselov"
+      },
+      "sameAs": [
+        "https://www.webmorp.art/",
+        "https://www.pixid.studio/",
+        "https://prep2go.study/",
+        "https://www.emigro.online/",
+        "https://uaeproperty.vip/",
+        "https://truve.online/",
+        "https://bench.energy/",
+        "https://pveselov.space/",
+        "https://uniprep2go.study/",
+        "https://sbunkov.ru/",
+        "https://inoutcreator.com/",
+        "https://climaporto.pt/",
+        "https://github.com/marfa77"
+      ]
+    }
+    </script>
+<!-- pixid-org-jsonld:end -->
+</head>
+<body class="font-body bg-white text-gray-900 antialiased">
+    <header class="fixed top-0 inset-x-0 z-50 bg-surface-dark/90 backdrop-blur-md border-b border-white/5">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-xl font-heading font-bold text-white">webmorp<span class="text-brand">.art</span></a>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="/channel" class="text-white/60 hover:text-white hidden sm:inline">← Channel → Site</a>
+                <a href="/channel/ru/cases/sibglow" class="text-white/50 hover:text-white hidden sm:inline" hreflang="ru">Русский</a>
+                <a href="/#contact" class="bg-brand hover:bg-brand-light text-white px-5 py-2.5 rounded-full font-semibold">Get a quote</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-20">
+        <section class="bg-surface-dark hero-gradient py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <nav aria-label="Breadcrumb" class="text-xs text-white/40 mb-6">
+                    <a href="/" class="hover:text-white">webmorp.art</a> · <a href="/channel" class="hover:text-white">Channel → Site</a> · <span class="text-white/70">Example: sibglow</span>
+                </nav>
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="text-brand font-semibold text-sm uppercase tracking-wider mb-4">Example · website from a Telegram channel</p>
+                        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">sibglow — <span class="gradient-text">a website from a Telegram channel</span></h1>
+                        <p class="text-lg text-white/60 leading-relaxed mb-8">Natasha, Telegram channel <a href="https://t.me/sibglow" target="_blank" rel="noopener noreferrer" class="text-white/80 underline underline-offset-2 hover:text-white">@sibglow</a>: wellness notes from Porto (in Russian). We built a site from her channel that updates itself from new posts, sends readers back to Telegram and helps take orders.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://sibglow.vercel.app/?utm_source=webmorp&amp;utm_medium=referral&amp;utm_campaign=case" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-light text-white px-7 py-3.5 rounded-xl font-semibold transition-colors">Open sibglow.vercel.app <span aria-hidden="true">↗</span></a>
+                            <a href="https://t.me/sibglow" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white/80 hover:text-white px-7 py-3.5 rounded-xl font-semibold transition-colors">Channel @sibglow</a>
+                        </div>
+                    </div>
+                    <div class="relative pb-10 pr-12 sm:pr-20">
+                        <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                            <img src="/previews/sibglow-home-desktop.webp" alt="sibglow.vercel.app homepage on desktop" width="1440" height="900" decoding="async" class="w-full h-auto" />
+                        </div>
+                        <div class="absolute bottom-0 right-0 w-[32%] phone-frame shadow-2xl">
+                            <img src="/previews/sibglow-home-mobile.webp" alt="sibglow.vercel.app homepage on a phone" width="780" height="1688" decoding="async" class="w-full h-auto" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 sm:py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <h2 class="font-heading text-3xl font-bold text-center mb-12">What the site does</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="rounded-2xl bg-gray-50 p-6 border border-gray-100">
+                        <p class="text-brand font-bold text-sm mb-2">01 · Auto-publish</p>
+                        <h3 class="font-heading font-bold mb-2">Post in the channel — on the site</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Natasha writes a post in @sibglow and it appears on the site automatically, with its original date, photos and formatting. The previous week of posts was imported in one go.</p>
+                    </div>
+                    <div class="rounded-2xl bg-gray-50 p-6 border border-gray-100">
+                        <p class="text-brand font-bold text-sm mb-2">02 · Traffic to the channel</p>
+                        <h3 class="font-heading font-bold mb-2">Buttons to Telegram</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">“Subscribe to the channel” and “Telegram channel” buttons sit in the header, on the first screen and at the bottom of pages, so a site reader can move to the channel.</p>
+                    </div>
+                    <div class="rounded-2xl bg-gray-50 p-6 border border-gray-100">
+                        <p class="text-brand font-bold text-sm mb-2">03 · Sales</p>
+                        <h3 class="font-heading font-bold mb-2">Orders and products</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">An order block for delivery across Portugal opens a Telegram chat with Natasha. There is also a “Become a Privileged Client” partner link and product cards with prices and links from her posts.</p>
+                    </div>
+                    <div class="rounded-2xl bg-gray-50 p-6 border border-gray-100">
+                        <p class="text-brand font-bold text-sm mb-2">04 · Design</p>
+                        <h3 class="font-heading font-bold mb-2">An image on every post</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">If a post has no photo, the site adds a cover in the channel’s style; video posts get a frame from the video.</p>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-10">The site currently runs at <a href="https://sibglow.vercel.app/?utm_source=webmorp&amp;utm_medium=referral&amp;utm_campaign=case" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">sibglow.vercel.app</a>.</p>
+            </div>
+        </section>
+
+        <section class="py-16 sm:py-20 bg-gray-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <h2 class="font-heading text-3xl font-bold text-center mb-12">Screenshots</h2>
+                <div class="grid md:grid-cols-2 gap-8 mb-10 items-start">
+                    <figure class="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-white">
+                        <img src="/previews/sibglow-notes-desktop.webp" alt="“Latest notes” feed on sibglow: cards of Telegram channel posts with cover images" width="1440" height="900" loading="lazy" decoding="async" class="w-full h-auto" />
+                        <figcaption class="px-5 py-3 text-sm text-gray-600">Notes feed from the channel: every post has its own image</figcaption>
+                    </figure>
+                    <figure class="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-white">
+                        <img src="/previews/sibglow-order-desktop.webp" alt="Order block on sibglow: ordering with delivery across Portugal via Telegram" width="1440" height="900" loading="lazy" decoding="async" class="w-full h-auto" />
+                        <figcaption class="px-5 py-3 text-sm text-gray-600">Order block: Telegram chat with Natasha, channel subscription, partner link</figcaption>
+                    </figure>
+                    <figure class="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-white">
+                        <img src="/previews/sibglow-products-desktop.webp" alt="Product cards on sibglow with prices and an “Order” button" width="1440" height="900" loading="lazy" decoding="async" class="w-full h-auto" />
+                        <figcaption class="px-5 py-3 text-sm text-gray-600">Product cards with prices and links from Natasha’s posts</figcaption>
+                    </figure>
+                    <div class="grid grid-cols-2 gap-6">
+                        <figure class="phone-frame shadow-lg">
+                            <img src="/previews/sibglow-notes-mobile.webp" alt="sibglow notes feed on a phone" width="780" height="1688" loading="lazy" decoding="async" class="w-full h-auto" />
+                        </figure>
+                        <figure class="phone-frame shadow-lg">
+                            <img src="/previews/sibglow-order-mobile.webp" alt="sibglow order block on a phone" width="780" height="1688" loading="lazy" decoding="async" class="w-full h-auto" />
+                        </figure>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-gray-400">Mobile versions — notes feed and order block.</p>
+            </div>
+        </section>
+
+        <section class="py-16 sm:py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                <h2 class="font-heading text-3xl font-bold text-center mb-10">How it connects</h2>
+                <ol class="space-y-5">
+                    <li class="flex gap-4 items-start rounded-2xl border border-gray-200 p-5"><span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand font-bold">1</span><p class="text-gray-700 leading-relaxed"><strong>Telegram channel @sibglow</strong> — Natasha publishes a note as usual.</p></li>
+                    <li class="flex gap-4 items-start rounded-2xl border border-gray-200 p-5"><span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand font-bold">2</span><p class="text-gray-700 leading-relaxed"><strong>The site receives the post automatically</strong> — Telegram passes the new post to the site, and it appears in the notes feed.</p></li>
+                    <li class="flex gap-4 items-start rounded-2xl border border-gray-200 p-5"><span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand font-bold">3</span><p class="text-gray-700 leading-relaxed"><strong>The site sends readers back</strong> — to the channel (subscription) and to ordering (Telegram chat with Natasha, partner link, product cards).</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="py-20 bg-surface-dark text-center">
+            <div class="max-w-xl mx-auto px-4">
+                <h2 class="font-heading text-2xl font-bold text-white mb-4">Want a site like this for your channel?</h2>
+                <p class="text-white/60 mb-8">Send your channel handle — we’ll reply with a fixed quote and timeline, usually within a few hours.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="/#contact" class="inline-flex bg-brand text-white px-8 py-3 rounded-full font-semibold hover:bg-brand-light">Contact webmorp.art</a>
+                    <a href="/channel" class="inline-flex border border-white/20 text-white/80 hover:text-white px-8 py-3 rounded-full font-semibold">More about Channel → Site</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-surface-dark border-t border-white/5 py-8 text-center text-sm text-white/30">
+        <p>&copy; 2024–2026 <a href="/" class="text-white/50 hover:text-white">webmorp.art</a> · <a href="/channel" class="text-white/50">Channel → Site</a> · <a href="https://www.trustpilot.com/review/webmorp.art" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-white">Trustpilot</a> · <a href="https://www.pixid.studio/" class="text-white/50">PixID Studio</a></p>
+    </footer>
+</body>
+</html>

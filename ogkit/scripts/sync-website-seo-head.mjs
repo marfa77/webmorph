@@ -185,6 +185,8 @@ const files = [
   ...['freelancer', 'small-business', 'restaurant', 'startup'].map((d) => path.join(root, d, 'index.html')),
   path.join(root, 'channel/index.html'),
   path.join(root, 'channel/ru/index.html'),
+  path.join(root, 'channel/cases/sibglow/index.html'),
+  path.join(root, 'channel/ru/cases/sibglow/index.html'),
   ...fs.existsSync(path.join(root, 'channel/guides'))
     ? fs.readdirSync(path.join(root, 'channel/guides')).filter((f) => f.endsWith('.html')).map((f) => path.join(root, 'channel/guides', f))
     : [],
