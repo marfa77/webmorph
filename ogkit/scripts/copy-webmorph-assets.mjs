@@ -47,7 +47,7 @@ copyFile(path.join(root, 'yandex_d641785ff7934adc.html'), path.join(publicDir, '
 
 // $100 website service at site root (OGKit lives under /ogkit via NEXT_PUBLIC_BASE_PATH)
 copyFile(path.join(root, 'index.html'), path.join(publicDir, 'index.html'))
-for (const niche of ['freelancer', 'small-business', 'restaurant', 'startup', 'channel', 'support-bot', 'alumni-network']) {
+for (const niche of ['landing', 'channel', 'support-bot', 'alumni-network']) {
   copyDir(path.join(root, niche), path.join(publicDir, niche))
 }
 copyDir(path.join(root, 'previews'), path.join(publicDir, 'previews'))
@@ -73,10 +73,7 @@ function collectHtmlRoutes(dir, urlPrefix, priority, changefreq) {
 const lastmod = new Date().toISOString().slice(0, 10)
 const websiteRoutes = [
   { loc: `${siteHost}/`, priority: '1.0', changefreq: 'weekly' },
-  { loc: `${siteHost}/freelancer`, priority: '0.9', changefreq: 'monthly' },
-  { loc: `${siteHost}/small-business`, priority: '0.9', changefreq: 'monthly' },
-  { loc: `${siteHost}/restaurant`, priority: '0.9', changefreq: 'monthly' },
-  { loc: `${siteHost}/startup`, priority: '0.9', changefreq: 'monthly' },
+  { loc: `${siteHost}/landing`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/support-bot`, priority: '0.9', changefreq: 'monthly' },
   { loc: `${siteHost}/support-bot/ru`, priority: '0.85', changefreq: 'monthly' },
   { loc: `${siteHost}/alumni-network`, priority: '0.9', changefreq: 'monthly' },
