@@ -1,6 +1,6 @@
 # webmorph → [webmorp.art](https://www.webmorp.art/)
 
-> **Telegram channel → indexed static website** (Telethon → content DB → HTML) and **$100 business card sites** in 24h. Not a web agency — narrow flat-rate niche.
+> Storefront with three shelves: **static landing $100 in 24h**, **Telegram channel → site $200 in 24h** (+ sync care), **custom Telegram bots and services** (individual pricing; support bot and alumni network are worked examples).
 
 **Canonical repo** for [webmorp.art](https://www.webmorp.art/) — marketing HTML, Channel → Site demo, deploy tooling. Operator: [PixID Studio](https://www.pixid.studio/).
 
@@ -14,15 +14,16 @@
 
 ## What we build
 
-Two **primary** offers — do not confuse them:
+Three shelves — do not confuse them:
 
 | Product | Price | What you get |
 |---------|-------|--------------|
-| **Business card site** | **$100** flat · 24h | One-page static HTML/CSS on your domain. No CMS, no Telegram sync. |
-| **Channel → Site** | **from $280** launch + **~$25–30/mo** Care | Multi-page site from an existing **Telegram channel**: custom domain, SEO structure, **scheduled auto-sync**. |
-| **Site Care** (optional) | **from $100/year** | Hosting, deploy, SSL, small edits for static card sites we shipped. |
+| **Landing** | **$100** flat · 24h | One-page static HTML/CSS on your domain. No CMS, no Telegram sync. Page: `/landing`. |
+| **Channel → Site** | **$200** launch · 24h + **~$25–30/mo** Care | Multi-page site from an existing **Telegram channel**: custom domain, SEO structure, **scheduled auto-sync**. |
+| **Custom** | individual | Telegram bots and services to the client's task. Examples: `/support-bot` (live on climaporto.pt), `/alumni-network`. |
+| **Site Care** (optional) | **from $100/year** | Hosting, deploy, SSL, small edits for static landings we shipped. |
 
-**Not in scope:** WordPress, Shopify, e-commerce builds, web apps, dashboards, hourly agency retainers.
+**Not in scope:** WordPress, Shopify, e-commerce stores.
 
 **Separate product in this repo:** [OGKit](https://www.webmorp.art/ogkit) — Open Graph image API (`ogkit/`). See [`ogkit/README.md`](ogkit/README.md).
 
@@ -52,13 +53,13 @@ Telegram channel  →  Telethon parser  →  content database  →  static HTML 
 
 Channel → Site uses Telethon + rule-based prefilter, then publishes **static HTML** to the client’s domain.
 
-**$100 card sites do not include Telegram import or sync** — only Channel → Site (from $280) does.
+**$100 card sites do not include Telegram import or sync** — only Channel → Site ($200) does.
 
 ---
 
 ---
 
-## $100 business card sites
+## $100 landing
 
 One strong landing page for freelancers, local business, restaurants, startups, personal brands.
 
@@ -66,7 +67,7 @@ One strong landing page for freelancers, local business, restaurants, startups, 
 - **Delivery:** ~24 hours, one revision included
 - **Examples:** [pveselov.space](https://pveselov.space) · [uniprep2go.study](https://uniprep2go.study) · [sbunkov.ru](https://sbunkov.ru) · [inoutcreator.com](https://inoutcreator.com) · [climaporto.pt](https://climaporto.pt)
 
-Niche landings: [/freelancer](https://www.webmorp.art/freelancer) · [/small-business](https://www.webmorp.art/small-business) · [/restaurant](https://www.webmorp.art/restaurant) · [/startup](https://www.webmorp.art/startup)
+Page: [/landing](https://www.webmorp.art/landing) (examples by niche). Old niche URLs `/freelancer`, `/small-business`, `/restaurant`, `/startup` 301 → `/landing` (`ogkit/vercel.json`).
 
 ---
 

@@ -43,10 +43,7 @@ const PIXID_AI_BOTS = [
 const MONEY_PAGES = [
   'index.html',
   'channel/index.html',
-  'freelancer/index.html',
-  'small-business/index.html',
-  'restaurant/index.html',
-  'startup/index.html',
+  'landing/index.html',
 ]
 
 const llms = read('llms.txt')
