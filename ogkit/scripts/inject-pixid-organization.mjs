@@ -14,10 +14,7 @@ const root = path.resolve(__dirname, '..', '..')
 
 const HTML_GLOBS = [
   'index.html',
-  'freelancer/index.html',
-  'small-business/index.html',
-  'restaurant/index.html',
-  'startup/index.html',
+  'landing/index.html',
   'support-bot/index.html',
   'support-bot/ru/index.html',
   'alumni-network/index.html',

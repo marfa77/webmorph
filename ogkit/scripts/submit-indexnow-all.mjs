@@ -18,10 +18,7 @@ const ogkit = `${base}/ogkit`
 
 const websitePaths = [
   '/',
-  '/freelancer',
-  '/small-business',
-  '/restaurant',
-  '/startup',
+  '/landing',
   '/channel',
   '/channel/ru/',
   '/channel/guides/kak-sdelat-sait-iz-telegram-kanala.html',

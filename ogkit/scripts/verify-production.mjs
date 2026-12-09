@@ -45,7 +45,7 @@ async function main() {
   console.log(`\nVerifying ${BASE}\n`)
 
   console.log('Website landings')
-  for (const p of ['/', '/freelancer', '/small-business', '/restaurant', '/startup', '/privacy.html', '/terms.html']) {
+  for (const p of ['/', '/landing', '/privacy.html', '/terms.html']) {
     await expect200(p)
   }
 

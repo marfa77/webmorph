@@ -60,14 +60,8 @@ const GENERIC_KEYWORDS =
 const NARROW_KEYWORDS = {
   'index.html':
     '$100 business card website, flat rate one page website 24 hours, static HTML business card site no WordPress, personal card website, freelancer one page site $100, telegram channel to website, site care static website $100 year',
-  'freelancer/index.html':
-    'freelancer business card website $100, one page freelancer portfolio static HTML, flat rate freelancer landing 24 hours, personal brand one page site no WordPress',
-  'small-business/index.html':
-    'small business one page website $100, local business card site static HTML, flat rate small business landing 24 hours, one page site no WordPress local shop',
-  'restaurant/index.html':
-    'restaurant one page website $100, restaurant card site static HTML, flat rate restaurant landing 24 hours, cafe one page site no WordPress',
-  'startup/index.html':
-    'startup landing page $100 24 hours, one page startup site static HTML, flat rate pre-seed landing no WordPress, MVP landing page $100',
+  'landing/index.html':
+    'one page website $100, landing page 24 hours, static HTML landing, freelancer website, small business one page site, restaurant one page site, startup landing',
 }
 
 function upsertNarrowKeywords(html, relPath) {
@@ -182,7 +176,7 @@ function removeDeliveredByPixid(html) {
 
 const files = [
   indexPath,
-  ...['freelancer', 'small-business', 'restaurant', 'startup'].map((d) => path.join(root, d, 'index.html')),
+  path.join(root, 'landing/index.html'),
   path.join(root, 'channel/index.html'),
   path.join(root, 'channel/ru/index.html'),
   path.join(root, 'channel/cases/sibglow/index.html'),

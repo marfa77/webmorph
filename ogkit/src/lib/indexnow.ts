@@ -6,10 +6,7 @@ const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
 /** Website landings at site root (see scripts/copy-webmorph-assets.mjs sitemap). */
 const WEBSITE_PATHS = [
   '/',
-  '/freelancer',
-  '/small-business',
-  '/restaurant',
-  '/startup',
+  '/landing',
   '/privacy.html',
   '/terms.html',
   '/llms.txt',
